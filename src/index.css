@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/* Varian dark: mengikuti pilihan di aplikasi, bukan setelan sistem. */
+@custom-variant dark (&:where([data-theme='gelap'], [data-theme='gelap'] *));
+
+/* Token warna diambil dari code.html pada desain. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-obsidian: var(--obsidian);
+  --color-danger: var(--danger);
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+
+:root,
+[data-theme='gelap'] {
+  color-scheme: dark;
+  --accent: #f97316;
+  --on-accent: #1a0b02;
+  --bg: #0e1012;
+  --surface: #15181e;
+  --raised: #22252b;
+  --line: #262a30;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent-ink: #f97316;
+  --chart: #eb5b16;
+  --obsidian: #111315;
+  --danger: #ff6b6b;
+}
+
+[data-theme='terang'] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --raised: #eef2f6;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #5b6779;
+  --accent-ink: #c2410c;
+  --chart: #d9520f;
+  --obsidian: #ffffff;
+  --danger: #c22525;
+}
+
+@utility font-display {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.bg-obsidian {
+  --muted: #94a3b8;
+}
+
+/* Mode terang: kartu yang gelap di desain jadi putih, tanpa bidang hitam. */
+[data-theme='terang'] .bg-obsidian {
+  --muted: #5b6779;
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgb(15 23 42 / 0.07), 0 0 0 1px var(--line);
+}
+[data-theme='terang'] .bg-obsidian .bg-white\/10 { background-color: var(--raised); }
+[data-theme='terang'] .bg-obsidian .text-accent { color: var(--accent-ink); }
+[data-theme='terang'] .bg-obsidian :is(.text-red-400, .text-\[\#ff8f8f\]) { color: var(--danger); }
+
+/* Ilustrasi benda muncul dengan sedikit pantulan. */
+@keyframes muncul {
+  from { opacity: 0; transform: scale(0.4) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .muncul { animation: muncul 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+}
+
+/* Pindah halaman. Hanya keadaan awal yang ditulis, supaya transform hilang setelah selesai. */
+@keyframes dari-kanan { from { opacity: 0; transform: translateX(28px); } }
+@keyframes dari-kiri { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes dari-bawah { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lembar-naik { from { opacity: 0; transform: translateY(48px); } }
+@keyframes menu-buka { from { opacity: 0; transform: translateY(-6px) scale(0.97); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hal-kanan { animation: dari-kanan 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hal-kiri { animation: dari-kiri 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hal-muncul { animation: dari-bawah 0.3s ease-out backwards; }
+  dialog[open] { animation: lembar-naik 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .menu-pilihan:popover-open { animation: menu-buka 0.16s ease-out backwards; }
+}
+
+/* Warna ikon pilihan. Ikon di atas bidang beraksen atau bertanda bahaya tetap mengikuti teksnya. */
+:root[data-ikon] .ikon { fill: var(--icon); }
+:root[data-ikon] :is(.bg-accent, .text-on-accent, .text-danger, .border-danger) .ikon { fill: currentColor; }
