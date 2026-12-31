@@ -8,8 +8,9 @@ import { Chip } from '../../components/ui/Chip'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { FIELD } from '../../components/ui/fields'
 import { Icon } from '../../components/ui/Icon'
+import { useLimit } from '../../hooks/useLimit'
 import { useExercises } from '../../hooks/useExercises'
-import { filterExercises, groupLabel, MUSCLE_GROUPS } from '../../lib/exerciseFilter'
+import { MUSCLE_GROUPS, STRETCH, filterExercises, labelOf } from '../../lib/exerciseFilter'
 import { EQUIPMENT } from '../../types'
 import { ExerciseForm } from './ExerciseForm'
 
@@ -33,6 +34,7 @@ export function ExerciseListPage() {
     )
 
   const shown = filterExercises(exercises, query, group, equipment)
+  const [limit, more] = useLimit(`${query}|${group}|${equipment}`)
   const filtered = Boolean(query || group || equipment)
   const builtIn = exercises.filter((e) => !e.isCustom).length
   const custom = exercises.length - builtIn
@@ -54,7 +56,7 @@ export function ExerciseListPage() {
       </label>
 
       <div role="group" aria-label={tr('Filter otot')} className="mt-3 flex flex-wrap gap-2">
-        {[['', tr('Semua')], ...Object.entries(MUSCLE_GROUPS).map(([key, value]) => [key, value.label])].map(([key, label]) => (
+        {[['', tr('Semua')], ...Object.entries(MUSCLE_GROUPS).map(([key, value]) => [key, value.label]), [STRETCH, tr('Peregangan')]].map(([key, label]) => (
           <Chip key={key} active={group === key} onClick={() => setFilter('otot', key)}>
             {label}
           </Chip>
@@ -83,24 +85,28 @@ export function ExerciseListPage() {
           />
         </div>
       ) : (
-        <ul className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
-          {shown.map((item) => (
+        <ul className="mt-2 grid grid-cols-1 md:gap-x-6 md:grid-cols-2 xl:grid-cols-3">
+          {shown.slice(0, limit).map((item) => (
             <li key={item.id} className="min-w-0">
-              <Link to={{ pathname: `/latihan/${item.id}`, search: params.toString() }} className="flex min-h-[4.5rem] items-center gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-accent">
+              <Link to={{ pathname: `/latihan/${item.id}`, search: params.toString() }} className="flex min-h-16 items-center gap-3 border-b border-line py-3 hover:text-accent-ink">
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold break-words">{item.name}</span>
                   <span className="mt-0.5 block text-xs text-muted">
-                    {groupLabel(item.muscle)} • {EQUIPMENT[item.equipment]}
+                    {labelOf(item)} • {EQUIPMENT[item.equipment]}
                     {item.isCustom && tr(' • Buatanmu')}
                   </span>
                 </span>
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-raised text-muted">
+                <span className="shrink-0 text-muted">
                   <Icon name="chevron" className="size-5" />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
+      )}
+
+      {shown.length > limit && (
+        <Button variant="secondary" className="mt-3 w-full" onClick={more}>{tr('Tampilkan lebih banyak ({0} lagi)', shown.length - limit)}</Button>
       )}
 
       {adding && <ExerciseForm existingNames={exercises.map((e) => e.name)} onClose={() => setAdding(false)} />}

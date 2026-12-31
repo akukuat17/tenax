@@ -1,0 +1,49 @@
+name: APK Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      TENAX_BUILD: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Siapkan kunci tanda tangan
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secret KEYSTORE_BASE64 dan KEYSTORE_PASSWORD belum diisi (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tenax.keystore"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:android
+      - name: Bangun APK
+        working-directory: android
+        env:
+          TENAX_KEYSTORE: ${{ runner.temp }}/tenax.keystore
+          TENAX_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        # Lewat bash: izin eksekusi gradlew hilang kalau di-commit dari Windows.
+        run: bash gradlew assembleRelease --no-daemon
+      - name: Terbitkan ke Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk tenax.apk
+          gh release create "v1.0.$TENAX_BUILD" tenax.apk --target "$GITHUB_SHA" --title "tenax 1.0.$TENAX_BUILD" --notes "Unduh tenax.apk lalu pasang di HP Android."

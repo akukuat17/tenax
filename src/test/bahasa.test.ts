@@ -14,6 +14,6 @@ describe('terjemahan', () => {
     expect([...new Set(keys)].filter((key) => !(key in EN))).toEqual([])
   })
   it('setiap latihan bawaan punya instruksi Inggris', () => {
-    expect(BUILT_IN_EXERCISES.filter((e) => !INSTRUCTIONS_EN[e.id]).map((e) => e.id)).toEqual([])
+    expect(BUILT_IN_EXERCISES.filter((e) => e.instructions.length && !INSTRUCTIONS_EN[e.id]).map((e) => e.id)).toEqual([])
   })
 })

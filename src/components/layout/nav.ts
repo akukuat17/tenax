@@ -39,6 +39,7 @@ const under = (pathname: string, base: string) => pathname === base || pathname.
 /** Menu yang memuat alamat ini, atau -1 untuk layar di luar menu (sesi latihan). */
 export function sectionOf(pathname: string) {
   if (under(pathname, '/bagikan')) return 2
+  if (['/statistik', '/ukuran', '/tampilan'].some((base) => under(pathname, base))) return 3
   return SECTIONS.findIndex((s) => (s.to === '/' ? pathname === '/' : [s, ...s.tabs].some((t) => under(pathname, t.to))))
 }
 

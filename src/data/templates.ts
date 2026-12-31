@@ -26,7 +26,7 @@ const make = (
     exerciseId,
     targetSets,
     targetReps,
-    restSeconds: 90,
+    restSeconds: category === 'peregangan' ? 15 : 90,
   })),
 })
 
@@ -148,6 +148,19 @@ export const SPLITS: Split[] = [
       ]),
       make('arnold-kaki', 'Legs & Abs', 'hipertrofi', 'menengah', 55, tr('Kaki dan perut.'), [
         ['barbell-squat', 4, 8], ['barbell-romanian-deadlift', 3, 10], ['walking-lunge', 3, 10], ['standing-calf-raise-machine', 3, 15], ['hanging-leg-raise', 3, 12],
+      ]),
+    ],
+  },
+  {
+    key: 'peregangan',
+    name: tr('Peregangan'),
+    note: tr('Untuk hari rest atau sesudah latihan. Tahan tiap gerakan sambil bernapas santai.'),
+    days: [
+      make('regang-badan', 'Full Body Stretch', 'peregangan', 'pemula', 10, tr('Pinggul, paha, punggung, dan bahu.'), [
+        ['worlds-greatest-stretch', 2, 30], ['cat-camel', 2, 10], ['spiderman-stretch', 2, 30], ['adductor-groin-stretch', 2, 30], ['standing-wall-shoulder-opening-stretch', 2, 30],
+      ]),
+      make('regang-atas', 'Upper Body Stretch', 'peregangan', 'pemula', 8, tr('Bahu, punggung atas, dan lengan.'), [
+        ['band-shoulder-dislocates', 2, 10], ['thoracic-extension-over-foam-roller', 2, 10], ['seated-wrist-flexor-stretch', 2, 30], ['seated-wrist-extensor-stretch', 2, 30],
       ]),
     ],
   },

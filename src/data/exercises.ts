@@ -2,6 +2,7 @@ import type { Exercise } from '../types'
 import { LANGUAGE } from '../lib/i18n'
 import { INSTRUCTIONS_EN } from './instructions.en'
 import { MISTAKE_LABELS } from './mistakes'
+import { CATALOG } from './catalog'
 
 type Entry = Omit<Exercise, 'isCustom' | 'animationId'>
 
@@ -66,12 +67,28 @@ const ENTRIES: Entry[] = [
   {"id": "cable-kickback", "name": "Kickback (Kabel)", "muscle": "bokong", "secondaryMuscles": ["paha-belakang"], "equipment": "kabel", "measure": "repetisi", "instructions": ["Pasang tali di pergelangan kaki dan pegang tiang", "Ayun kaki lurus ke belakang", "Kembali perlahan, lalu ganti sisi"], "animationShares": [1.0, 0.6], "commonMistakes": [{"id": "arch", "region": "back", "label": "Lower back arches"}, {"id": "open", "region": "hips", "label": "Hips roll open"}, {"id": "half", "region": "hips", "label": "Leg stops halfway"}]},
   {"id": "machine-hip-abduction", "name": "Hip Abduction", "muscle": "bokong", "secondaryMuscles": [], "equipment": "mesin", "measure": "repetisi", "instructions": ["Duduk dengan bantalan di sisi luar lutut", "Buka kedua kaki selebar mungkin", "Rapatkan perlahan"], "animationShares": [1.0, 0.8], "commonMistakes": [{"id": "half", "region": "knees", "label": "Legs open only halfway"}, {"id": "slouch", "region": "back", "label": "Upper back slouches"}, {"id": "tempo", "region": "torso", "label": "Rushing the reps"}]},
   {"id": "standing-calf-raise-machine", "name": "Standing Calf Raise", "muscle": "betis", "secondaryMuscles": [], "equipment": "mesin", "measure": "repetisi", "instructions": ["Pijak papan dengan ujung kaki, bahu di bawah bantalan", "Jinjit setinggi mungkin", "Turunkan tumit sampai betis meregang"], "animationShares": [1.0], "commonMistakes": [{"id": "half", "region": "feet", "label": "Heels rise only half of the way"}, {"id": "soft", "region": "torso", "label": "Body rocks forward"}, {"id": "tempo", "region": "torso", "label": "Rushing the reps"}]},
-  {"id": "seated-calf-raise", "name": "Seated Calf Raise", "muscle": "betis", "secondaryMuscles": [], "equipment": "mesin", "measure": "repetisi", "instructions": ["Duduk dengan bantalan di atas paha", "Angkat tumit setinggi mungkin", "Turunkan perlahan"], "animationShares": [1.0], "commonMistakes": [{"id": "half", "region": "feet", "label": "Heels rise only half of the way"}, {"id": "soft", "region": "torso", "label": "Body rocks forward"}, {"id": "tempo", "region": "torso", "label": "Rushing the reps"}]},
+  {"id": "seated-calf-raise", "name": "Seated Calf Raise", "muscle": "betis", "secondaryMuscles": [], "equipment": "dumbel", "measure": "repetisi", "instructions": ["Duduk di bangku, taruh dumbbell di atas paha", "Angkat tumit setinggi mungkin", "Turunkan perlahan"], "animationShares": [1.0], "commonMistakes": [{"id": "half", "region": "feet", "label": "Heels rise only half of the way"}, {"id": "soft", "region": "torso", "label": "Body rocks forward"}, {"id": "tempo", "region": "torso", "label": "Rushing the reps"}]},
   {"id": "kettlebell-swing", "name": "Kettlebell Swing", "muscle": "seluruh-tubuh", "secondaryMuscles": ["bokong", "paha-belakang"], "equipment": "kettlebell", "measure": "repetisi", "instructions": ["Tekuk pinggul dan ayun kettlebell di antara paha", "Sentak pinggul ke depan sampai kettlebell setinggi dada", "Biarkan turun dan ulangi"], "animationShares": [1.0, 0.95, 0.6, 0.5, 0.4, 0.4], "commonMistakes": [{"id": "back", "region": "back", "label": "Back rounds"}, {"id": "squat", "region": "knees", "label": "Squatting instead of hinging"}, {"id": "neck", "region": "neck", "label": "Head is thrown back"}]},
   {"id": "burpee", "name": "Burpee", "muscle": "seluruh-tubuh", "secondaryMuscles": ["dada", "paha-depan"], "equipment": "berat-badan", "measure": "repetisi", "instructions": ["Jongkok dan taruh tangan di lantai", "Lompatkan kaki ke belakang lalu kembali", "Berdiri dan lompat ke atas"], "animationShares": [1.0, 0.8, 0.7, 0.7, 0.6, 0.7, 0.4], "commonMistakes": [{"id": "back", "region": "back", "label": "Back rounds"}, {"id": "neck", "region": "neck", "label": "Head drops forward"}, {"id": "tempo", "region": "torso", "label": "Rushing the reps"}]},
 ]
 
-export const BUILT_IN_EXERCISES: Exercise[] = ENTRIES.map((entry) => ({
+// Gerakan tambahan belum punya panduan tertulis; animasinya tetap ada.
+const EXTRA: Entry[] = CATALOG.map(([id, name, muscle, secondaryMuscles, equipment, measure, animationShares, mistakes]) => ({
+  id,
+  name,
+  muscle,
+  secondaryMuscles,
+  equipment,
+  measure,
+  instructions: [],
+  animationShares,
+  commonMistakes: mistakes.map(([key, region, label]) => ({ id: key, region, label })),
+}))
+
+/** Gerakan peregangan: punya filter sendiri dan tidak dihitung sebagai set latihan otot. */
+export const isStretch = (id: string) => /stretch|dislocates|cat-camel|foam-roller/.test(id)
+
+export const BUILT_IN_EXERCISES: Exercise[] = [...ENTRIES, ...EXTRA].map((entry) => ({
   ...entry,
   instructions: (LANGUAGE === 'en' && INSTRUCTIONS_EN[entry.id]) || entry.instructions,
   commonMistakes: entry.commonMistakes.map((m) => ({ ...m, label: (LANGUAGE === 'id' && MISTAKE_LABELS[m.label]) || m.label })),

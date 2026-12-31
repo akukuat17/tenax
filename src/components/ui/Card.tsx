@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'react'
 export function Card({ dark = false, className = '', ...props }: HTMLAttributes<HTMLDivElement> & { dark?: boolean }) {
   return (
     <div
-      className={`rounded-3xl p-5 ${dark ? 'bg-obsidian text-white shadow-xl' : 'border border-line bg-surface'} ${className}`}
+      className={`${dark ? 'bg-obsidian rounded-3xl p-5 text-white shadow-xl' : 'border-t border-line py-4'} ${className}`}
       {...props}
     />
   )

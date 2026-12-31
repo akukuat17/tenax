@@ -284,7 +284,8 @@ export class ExercisePlayer {
   private texture(sex: Sex) {
     let skin = this.skins.get(sex)
     if (!skin) {
-      skin = new THREE.TextureLoader().loadAsync(this.library.skin(sex)).then((texture) => {
+      skin = this.library.skin(sex).then(async (url) => {
+        const texture = await new THREE.TextureLoader().loadAsync(url).finally(() => URL.revokeObjectURL(url))
         texture.colorSpace = THREE.SRGBColorSpace
         // The rigs count v from the top of the picture.
         texture.flipY = false

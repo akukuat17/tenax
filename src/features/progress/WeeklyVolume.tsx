@@ -29,7 +29,7 @@ export function WeeklyVolume({ history }: { history: Workout[] }) {
   const today = (new Date().getDay() + 6) % 7
 
   return (
-    <Card className="!p-4">
+    <Card>
       <h2 className="text-xs font-bold text-muted">{tr('Volume Mingguan')}</h2>
       <p className="flex items-baseline gap-1">
         <span className="text-2xl font-extrabold">{formatNumber(fromKg(total, unit))}</span>

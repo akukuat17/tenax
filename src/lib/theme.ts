@@ -1,3 +1,4 @@
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import type { Settings } from '../types'
 import { tr } from './i18n'
 
@@ -119,5 +120,7 @@ export function applyTheme({ theme, accent, iconColor, background }: Settings) {
     delete root.dataset.ikon
     root.style.removeProperty('--icon')
   }
+  // Ikon jam dan baterai harus kontras dengan latar aplikasi.
+  if (Capacitor.isNativePlatform()) void SystemBars.setStyle({ style: theme === 'gelap' ? SystemBarsStyle.Dark : SystemBarsStyle.Light })
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
 }

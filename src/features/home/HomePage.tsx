@@ -19,7 +19,6 @@ import { SplitPicks } from './SplitPicks'
 import { useProfile } from '../../hooks/useProfile'
 import { useSeed } from '../../hooks/useSeed'
 import { useSession } from '../../hooks/useSession'
-import { useStartSession } from '../../hooks/useStartSession'
 import { useWorkouts } from '../../hooks/useWorkouts'
 import { addDays, newestFirst, workoutsThisWeek } from '../../lib/dates'
 import { lifetimeVolume } from '../../lib/comparison'
@@ -27,7 +26,7 @@ import { recordCounts } from '../../lib/records'
 import { workoutVolume } from '../../lib/stats'
 import { formatShortDuration, minutesOf } from '../../lib/time'
 import { formatWeight } from '../../lib/units'
-import { CATEGORIES, type RoutineTemplate } from '../../types'
+import { CATEGORIES } from '../../types'
 import { WorkoutCard } from '../history/WorkoutCard'
 import { BackupReminder } from './BackupReminder'
 
@@ -41,9 +40,9 @@ export function HomePage() {
   const workouts = useWorkouts()
   const profile = useProfile()
   const { session } = useSession()
-  const { unit, weeklyGoal } = useSettings().settings
+  const { settings, update } = useSettings()
+  const { unit, weeklyGoal } = settings
   const seed = useSeed()
-  const start = useStartSession()
   const atRisk = useStreakRisk()
   const [clearing, setClearing] = useState(false)
   const [lastWeek, setLastWeek] = useState(false)
@@ -116,13 +115,20 @@ export function HomePage() {
               ))}
             </ul>
           </div>
+          <Dropdown
+            label={tr('Target mingguan')}
+            value={weeklyGoal}
+            options={Array.from({ length: Math.max(7, weeklyGoal) }, (_, i) => ({ value: i + 1, label: tr('{0} sesi per minggu', i + 1) }))}
+            onChange={(value) => update({ weeklyGoal: value })}
+            className="mt-3 flex min-h-11 w-full items-center justify-between rounded-full bg-white/10 px-4 text-xs font-bold"
+          />
           <Link to="/sesi" className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent font-extrabold text-on-accent">
             <Icon name="play" className="size-5" /> {session ? tr('Lanjutkan Latihan') : tr('Mulai Latihan')}
           </Link>
         </Card>
 
         <div className="min-w-0 space-y-6">
-          <SplitPicks onStart={start} />
+          <SplitPicks title={tr('Rekomendasi Untukmu')} />
 
           <div className="empty:hidden">
             <ComparisonCard volumeKg={lifetimeVolume(workoutsThisWeek(workouts))} eyebrow={tr('Pencapaian minggu ini')} />

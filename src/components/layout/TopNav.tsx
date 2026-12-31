@@ -15,7 +15,7 @@ export function TopNav() {
   const active = sectionOf(useLocation().pathname)
 
   return (
-    <header className="sticky top-0 z-30 hidden border-b border-line bg-bg/90 backdrop-blur-md lg:block">
+    <header className="sticky top-(--aman-atas) z-30 hidden border-b border-line bg-bg/90 backdrop-blur-md lg:block">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-8 py-3">
         <Logo />
         <nav aria-label={tr('Menu utama')} className="relative mx-auto grid w-[30rem] grid-cols-4 rounded-full border border-line bg-surface p-1">

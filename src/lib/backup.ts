@@ -1,3 +1,5 @@
+import { isMeasurementList, type Measurement } from './measurements'
+import { isNative, shareFile } from './native'
 import { tr } from './i18n'
 import type { Exercise, Measure, Profile, Routine, SetType, Settings, Workout, WorkoutExercise } from '../types'
 import { parseCsv, toCsv } from './csv'
@@ -12,6 +14,7 @@ export interface Backup {
   customExercises: Exercise[]
   routines: Routine[]
   workouts: Workout[]
+  measurements?: Measurement[]
 }
 
 export const backupFileName = (kind: 'json' | 'csv', now = new Date()) =>
@@ -28,8 +31,8 @@ export function parseJson(content: string): Backup {
     throw new Error(tr('Berkas bukan JSON yang valid.'))
   }
   if (file?.app !== 'tenax' || file.version !== 1 || !file.data) throw new Error(tr('Berkas ini bukan cadangan tenax.'))
-  const { settings, profile, customExercises = [], routines = [], workouts = [] } = file.data
-  if (!isExerciseList(customExercises) || !isRoutineList(routines) || !isWorkoutList(workouts)) {
+  const { settings, profile, customExercises = [], routines = [], workouts = [], measurements = [] } = file.data
+  if (!isExerciseList(customExercises) || !isRoutineList(routines) || !isWorkoutList(workouts) || !isMeasurementList(measurements)) {
     throw new Error(tr('Isi cadangan rusak, tidak ada data yang diubah.'))
   }
   const p = profile as Profile | undefined
@@ -40,6 +43,7 @@ export function parseJson(content: string): Backup {
     customExercises,
     routines,
     workouts,
+    measurements,
   }
 }
 
@@ -147,11 +151,14 @@ export function parseHistoryCsv(content: string, known: Exercise[]): Backup {
   return { settings: {}, customExercises: added, routines: [], workouts: [...workouts.values()] }
 }
 
-export function download(name: string, content: string, type: string) {
+/** Benar kalau berkas tersimpan atau dibagikan; salah kalau menu bagikan ditutup. */
+export async function download(name: string, content: string, type: string) {
+  if (isNative) return shareFile(name, new Blob([content], { type }))
   const url = URL.createObjectURL(new Blob([content], { type }))
   const link = document.createElement('a')
   link.href = url
   link.download = name
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return true
 }

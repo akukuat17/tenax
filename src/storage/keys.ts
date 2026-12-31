@@ -10,4 +10,5 @@ export const KEYS = {
   routines: 'tenax:rutinitas',
   workouts: 'tenax:riwayat',
   session: 'tenax:sesi-aktif',
+  measurements: 'tenax:ukuran',
 } as const

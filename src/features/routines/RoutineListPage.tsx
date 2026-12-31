@@ -1,3 +1,5 @@
+import { SplitPicks } from '../home/SplitPicks'
+import { RoutinePreview } from './RoutinePreview'
 import { tr } from '../../lib/i18n'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -23,12 +25,10 @@ export function RoutineListPage() {
   const start = useStartSession()
   const [params, setParams] = useSearchParams()
   const [deleting, setDeleting] = useState<Routine | null>(null)
+  const [preview, setPreview] = useState<Routine | null>(null)
   const byId = new Map(exercises.map((item) => [item.id, item]))
   const selected = routines.find((r) => r.id === params.get('pilih')) ?? routines[0]
-  const select = (id: string) => {
-    setParams({ pilih: id }, { replace: true })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const select = (id: string) => setParams({ pilih: id }, { replace: true })
 
   const attempt = (action: () => void, success: string) => {
     try {
@@ -75,13 +75,13 @@ export function RoutineListPage() {
           {routines.length > 1 && (
             <ul aria-label={tr('Rutinitas lain')} className="space-y-3">
               {routines.filter((r) => r.id !== selected.id).map((routine) => (
-                <li key={routine.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 pl-4">
-                  <button type="button" onClick={() => select(routine.id)} className="min-h-11 min-w-0 flex-1 text-left">
-                    <span className="block truncate font-extrabold">{routine.name}</span>
-                    <span className="block text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</span>
-                  </button>
-                  <button type="button" aria-label={tr('Mulai {0}', routine.name)} onClick={() => start(routine)} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                    <Icon name="play" className="size-5" />
+                <li key={routine.id} className="flex items-center gap-3 border-b border-line py-3">
+                  <button type="button" aria-label={tr('Lihat {0}', routine.name)} onClick={() => setPreview(routine)} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-extrabold">{routine.name}</span>
+                      <span className="block text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</span>
+                    </span>
+                    <Icon name="chevron" className="size-5 text-muted" />
                   </button>
                 </li>
               ))}
@@ -89,6 +89,12 @@ export function RoutineListPage() {
           )}
         </div>
       )}
+
+      <div className="mt-6">
+        <SplitPicks title={tr('Ambil dari rekomendasi')} />
+      </div>
+
+      {preview && <RoutinePreview routine={preview} onClose={() => setPreview(null)} />}
 
       {deleting && (
         <ConfirmDialog

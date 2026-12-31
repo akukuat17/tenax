@@ -19,7 +19,7 @@
 ## Fitur
 
 - **Catat sesi latihan:** tipe set, data latihan sebelumnya, dan timer istirahat.
-- **60+ gerakan** dengan filter, pencarian, animasi 3D, dan gerakan buatan sendiri.
+- **680+ gerakan (termasuk peregangan), model pria dan wanita** dengan filter, pencarian, animasi 3D, dan gerakan buatan sendiri. Animasi diunduh saat pertama dibuka lalu disimpan di perangkat (atau unduh semuanya lewat Profil → Tampilan), jadi aplikasinya kecil.
 - **Rutinitas dan split siap pakai:** PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro Split, dan Arnold Split.
 - **Riwayat dan progres:** kalender, grafik, estimasi 1RM, dan deteksi rekor otomatis.
 - **Streak harian** dengan jatah rest 2 hari dan peringatan jam 10 malam.
@@ -38,15 +38,21 @@
 
 Setelah terpasang, aplikasi bisa dibuka tanpa internet.
 
+### APK Android
+
+[Unduh tenax.apk](https://github.com/akukuat17/tenax/releases/latest/download/tenax.apk), buka berkasnya di HP, lalu izinkan pemasangan dari sumber ini. Semua isi aplikasi sudah ada di dalam APK, jadi pemakaian pertama pun tidak butuh internet. Versi baru dipasang dengan mengunduh APK terbaru.
+
+Data APK terpisah dari versi web. Untuk pindah, ekspor JSON di versi web lalu impor di APK.
+
 ## Privasi
 
 Tidak ada akun, iklan, atau pelacak. Data latihan hanya ada di browser perangkatmu, jadi **ekspor cadangan secara berkala**: menghapus data browser juga menghapus riwayat latihan.
 
-Notifikasi pengingat streak hanya muncul selama aplikasi masih terbuka.
+Pengingat streak di APK tetap muncul walau aplikasi ditutup. Di versi web, hanya selama aplikasi masih terbuka.
 
 ## Teknologi
 
-React, TypeScript, Vite, Tailwind CSS, Recharts, three.js, dan PWA.
+React, TypeScript, Vite, Tailwind CSS, Recharts, three.js, PWA, dan Capacitor.
 
 ## Menjalankan di komputer
 
@@ -65,6 +71,10 @@ npm run preview   # coba hasil build, termasuk mode offline
 Untuk mencoba tanpa mengisi data sendiri, ketuk **Muat data contoh** di Beranda.
 
 Setiap push ke `main` otomatis dites, dibuild, dan dipublikasikan ke GitHub Pages.
+
+## Membangun APK
+
+APK dibangun di GitHub: tab **Actions**, **APK Android**, **Run workflow**. Hasilnya muncul di **Releases**. Perlu dua secret di repo: `KEYSTORE_BASE64` dan `KEYSTORE_PASSWORD` (kunci tanda tangan, jangan pernah di-commit).
 
 ## Kredit
 

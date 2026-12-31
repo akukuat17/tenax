@@ -10,6 +10,6 @@ describe('split', () => {
   it('id dan nama sesi tidak kembar', () => {
     expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length)
     expect(new Set(TEMPLATES.map((t) => t.name)).size).toBe(TEMPLATES.length)
-    expect(SPLITS.map((s) => s.days.length)).toEqual([5, 2, 2, 3, 5, 3])
+    expect(SPLITS.map((s) => s.days.length)).toEqual([5, 2, 2, 3, 5, 3, 2])
   })
 })

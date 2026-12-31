@@ -1,4 +1,5 @@
-import { ThemeCard } from './ThemeCard'
+import { Link } from 'react-router-dom'
+import { isNative } from '../../lib/native'
 import { NotificationPermissionButton } from '../../components/layout/NotificationPermission'
 import { tr } from '../../lib/i18n'
 import { PageHeader } from '../../components/layout/PageHeader'
@@ -11,6 +12,13 @@ import type { ReactNode } from 'react'
 import { BackupCard } from './BackupCard'
 import { ProfileCard } from './ProfileCard'
 
+const TILES: { to: string; icon: IconName; label: string }[] = [
+  { to: '/statistik', icon: 'chart', label: tr('Statistik') },
+  { to: '/ukuran', icon: 'person', label: tr('Ukuran') },
+  { to: '/tampilan', icon: 'sun', label: tr('Tampilan') },
+  { to: '/riwayat', icon: 'calendar', label: tr('Kalender') },
+]
+
 export function ProfilePage() {
   const { settings, update } = useSettings()
 
@@ -19,7 +27,15 @@ export function ProfilePage() {
       <PageHeader title={tr('Profil & Setelan')} />
       <div className="mx-auto mt-1 max-w-xl space-y-4 lg:mx-0">
         <ProfileCard />
-        <Card className="!p-4">
+        <nav aria-label={tr('Menu profil')} className="grid grid-cols-2 gap-2">
+          {TILES.map((tile) => (
+            <Link key={tile.to} to={tile.to} className="flex min-h-16 items-center gap-3 rounded-2xl bg-surface px-4 text-sm font-extrabold">
+              <Icon name={tile.icon} className="size-6 text-accent-ink" />
+              {tile.label}
+            </Link>
+          ))}
+        </nav>
+        <Card>
           <h2 className="text-xs font-extrabold tracking-wider text-muted uppercase">{tr('Preferensi')}</h2>
           <Row icon="barbell" title={tr('Satuan Beban')} hint={tr('Kilogram atau pon')}>
             <Segmented
@@ -35,14 +51,6 @@ export function ProfilePage() {
               value={settings.language}
               options={[{ value: 'id', label: 'Indonesia' }, { value: 'en', label: 'English' }]}
               onChange={(language) => update({ language })}
-            />
-          </Row>
-          <Row icon={settings.theme === 'gelap' ? 'moon' : 'sun'} title={tr('Tampilan')} hint={tr('Mode terang / gelap')}>
-            <Segmented
-              label={tr('Tampilan')}
-              value={settings.theme}
-              options={[{ value: 'terang', label: tr('Terang') }, { value: 'gelap', label: tr('Gelap') }]}
-              onChange={(theme) => update({ theme })}
             />
           </Row>
           <Row icon="timer" title={tr('Istirahat Default')} hint={tr('Untuk gerakan baru')}>
@@ -62,14 +70,13 @@ export function ProfilePage() {
               onChange={(value) => update({ keepAwake: value === 'ya' })}
             />
           </Row>
-          <Row icon="bell" title={tr('Pengingat Streak')} hint={tr('Jam 22.00, selama aplikasi terbuka')}>
+          <Row icon="bell" title={tr('Pengingat Streak')} hint={isNative ? tr('Jam 22.00, walau aplikasi ditutup') : tr('Jam 22.00, selama aplikasi terbuka')}>
             <NotificationPermissionButton />
           </Row>
           <Row icon="bolt" title={tr('Target Mingguan')} hint={tr('Sesi per minggu')}>
             <Counter label={tr('target mingguan')} value={settings.weeklyGoal} text={`${settings.weeklyGoal}×`} min={1} max={14} step={1} onChange={(weeklyGoal) => update({ weeklyGoal })} />
           </Row>
         </Card>
-        <ThemeCard />
         <BackupCard />
         <p className="text-center text-xs text-muted">{tr('Semua data hanya tersimpan di perangkat ini.')}</p>
       </div>

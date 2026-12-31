@@ -13,7 +13,7 @@ export function WorkoutCard({ workout, records, relative = false }: { workout: W
   return (
     <Link
       to={{ pathname: `/riwayat/${workout.id}`, search: pathname.startsWith('/riwayat') ? search : '' }}
-      className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-accent"
+      className="flex min-h-16 items-center gap-3 border-b border-line py-3 hover:text-accent-ink"
     >
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-extrabold">{workout.name}</span>

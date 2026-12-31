@@ -1,4 +1,5 @@
 /** Reads the files described in docs/FORMAT.md. */
+import { cachedFetch } from '../../lib/animasi'
 
 export type Sex = 'male' | 'female'
 export type Vec3 = [number, number, number]
@@ -89,12 +90,6 @@ export function readClip(bytes: ArrayBuffer): Asset<ClipHeader> {
   return new Asset(header, bytes, start)
 }
 
-async function get(url: string, signal?: AbortSignal) {
-  const response = await fetch(url, { signal })
-  if (!response.ok) throw new Error(`${response.status} for ${url}`)
-  return response
-}
-
 /** Fetches clips, and keeps the rigs and equipment that many clips share. */
 export class Library {
   private readonly shared = new Map<string, Promise<Asset>>()
@@ -102,7 +97,7 @@ export class Library {
   constructor(readonly base: string) {}
 
   async clip(id: string, sex: Sex, signal?: AbortSignal) {
-    return readClip(await (await get(`${this.base}/clips/${id}-${sex}.bin`, signal)).arrayBuffer())
+    return readClip(await (await cachedFetch(`${this.base}/clips/${id}-${sex}.bin`, signal)).arrayBuffer())
   }
 
   rig(name: string) {
@@ -113,8 +108,9 @@ export class Library {
     return this.pair('equipment', name)
   }
 
-  skin(sex: Sex) {
-    return `${this.base}/skins/${sex}.jpg`
+  /** An object URL of the skin picture; revoke it after loading. */
+  async skin(sex: Sex) {
+    return URL.createObjectURL(await (await cachedFetch(`${this.base}/skins/${sex}.jpg`)).blob())
   }
 
   private pair(folder: string, name: string) {
@@ -122,8 +118,8 @@ export class Library {
     let asset = this.shared.get(path)
     if (!asset) {
       asset = Promise.all([
-        get(`${path}.json`).then((r) => r.json() as Promise<Header>),
-        get(`${path}.bin`).then((r) => r.arrayBuffer()),
+        cachedFetch(`${path}.json`).then((r) => r.json() as Promise<Header>),
+        cachedFetch(`${path}.bin`).then((r) => r.arrayBuffer()),
       ]).then(([header, bytes]) => new Asset(header, bytes))
       // A failed download may be tried again.
       asset.catch(() => this.shared.delete(path))

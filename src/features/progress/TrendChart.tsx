@@ -23,7 +23,7 @@ export default function TrendChart({ data, unit, title }: { data: Datum[]; unit:
         </defs>
         <CartesianGrid stroke="var(--line)" vertical={false} />
         <XAxis dataKey="time" tickFormatter={day} tick={tick} tickLine={false} axisLine={false} minTickGap={24} />
-        <YAxis width={40} tick={tick} tickLine={false} axisLine={false} domain={['auto', 'auto']} tickFormatter={(v: number) => formatNumber(v, 0)} />
+        <YAxis width={40} tick={tick} tickLine={false} axisLine={false} domain={['auto', 'auto']} tickFormatter={(v: number) => formatNumber(v, 1)} />
         <Tooltip
           cursor={{ stroke: 'var(--muted)' }}
           contentStyle={{ background: 'var(--raised)', border: '1px solid var(--line)', borderRadius: 12 }}

@@ -36,7 +36,7 @@ export function Modal({ title, onClose, children, eyebrow, wide = false }: Props
       onClick={(event) => event.target === event.currentTarget && onClose()}
       className={`m-auto mb-0 max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-3xl border border-line bg-surface p-0 text-ink backdrop:bg-black/60 backdrop:backdrop-blur-sm sm:mb-auto sm:rounded-3xl ${wide ? 'sm:w-[32rem] lg:w-[58rem]' : 'sm:w-[32rem]'}`}
     >
-      <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="p-5 pb-[max(1.25rem,var(--aman-bawah))]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             {eyebrow && <div className="mb-2 flex flex-wrap gap-2">{eyebrow}</div>}

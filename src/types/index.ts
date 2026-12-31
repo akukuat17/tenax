@@ -46,7 +46,7 @@ export interface Exercise {
   isCustom: boolean
 }
 
-export const CATEGORIES = { kekuatan: tr('Kekuatan'), hipertrofi: tr('Hipertrofi'), 'daya-tahan': tr('Daya tahan') }
+export const CATEGORIES = { kekuatan: tr('Kekuatan'), hipertrofi: tr('Hipertrofi'), 'daya-tahan': tr('Daya tahan'), peregangan: tr('Peregangan') }
 export type Category = keyof typeof CATEGORIES
 
 export interface Routine {
@@ -112,6 +112,8 @@ export interface PersonalRecord {
 
 export interface Settings {
   unit: 'kg' | 'lbs'
+  /** Model tubuh 3D pada animasi, peta otot, dan kartu bagikan. */
+  figure: 'male' | 'female'
   theme: 'gelap' | 'terang'
   /** Hex, mis. "#f97316". */
   accent: string

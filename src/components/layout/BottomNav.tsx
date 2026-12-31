@@ -24,7 +24,7 @@ export function BottomNav() {
   })
 
   return (
-    <nav aria-label={tr('Navigasi bawah')} className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-5 lg:hidden">
+    <nav aria-label={tr('Navigasi bawah')} className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,var(--aman-bawah))] z-40 flex justify-center px-5 lg:hidden">
       <div className="pointer-events-auto relative grid h-[58px] w-full max-w-[344px] grid-cols-5 items-center">
         <svg viewBox="0 0 344 58" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full drop-shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
           <path

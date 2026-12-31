@@ -1,6 +1,6 @@
 import { tr } from '../../lib/i18n'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom'
+import { Link, useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
@@ -10,6 +10,7 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { FIELD } from '../../components/ui/fields'
 import { Icon } from '../../components/ui/Icon'
 import { Stepper } from '../../components/ui/Stepper'
+import { TEMPLATES } from '../../data/templates'
 import { useSettings } from '../../context/SettingsContext'
 import { useToast } from '../../context/ToastContext'
 import { useExercises } from '../../hooks/useExercises'
@@ -42,10 +43,17 @@ function Editor({ routine }: { routine?: Routine }) {
   const navigate = useNavigate()
   const toast = useToast()
   const { settings } = useSettings()
-  const [name, setName] = useState(routine?.name ?? '')
-  const [category, setCategory] = useState<Category | ''>(routine?.category ?? '')
-  const [description, setDescription] = useState(routine?.description ?? '')
-  const [items, setItems] = useState<RoutineExercise[]>(routine?.exercises ?? [])
+  // Dibuka dari rekomendasi: isian awal diambil dari templat, disimpan sebagai rutinitas baru.
+  const from = (useLocation().state as { dari?: string } | null)?.dari
+  const [source] = useState(() => {
+    if (routine) return routine
+    const template = TEMPLATES.find((t) => t.id === from)
+    return template && { ...template, exercises: template.exercises.map((item) => ({ ...item, id: createId() })) }
+  })
+  const [name, setName] = useState(source?.name ?? '')
+  const [category, setCategory] = useState<Category | ''>(source?.category ?? '')
+  const [description, setDescription] = useState(source?.description ?? '')
+  const [items, setItems] = useState<RoutineExercise[]>(source?.exercises ?? [])
   const [picking, setPicking] = useState(false)
   const [error, setError] = useState('')
   const snapshot = JSON.stringify([name, category, description, items])

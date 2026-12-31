@@ -56,7 +56,7 @@ function Start() {
       ) : (
         <ul className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
           {routines.map((routine) => (
-            <li key={routine.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 pl-4">
+            <li key={routine.id} className="flex items-center gap-3 border-b border-line py-3">
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-extrabold">{routine.name}</span>
                 <span className="text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</span>

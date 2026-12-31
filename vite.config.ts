@@ -9,28 +9,35 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' data: blob:",
+  "connect-src 'self' data: blob: https://raw.githubusercontent.com",
   "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join('; ')
 
-const contentSecurityPolicy: Plugin = {
+const contentSecurityPolicy = (policy: string): Plugin => ({
   name: 'tenax-csp',
   apply: 'build',
   transformIndexHtml: () => [
-    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy }, injectTo: 'head-prepend' },
   ],
-}
+})
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // Build untuk APK: berkas sudah ada di dalam aplikasi, jadi service worker tidak dipakai.
+  const android = mode === 'android'
+  // WebView lama menerima jembatan Capacitor sebagai skrip inline.
+  const policy = android ? CSP.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'") : CSP
+
+  return {
   base: './',
   plugins: [
     react(),
-    contentSecurityPolicy,
+    contentSecurityPolicy(policy),
     tailwindcss(),
     VitePWA({
+      disable: android,
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-180.png'],
       manifest: {
@@ -51,16 +58,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,svg}'],
-        globIgnores: ['exercise-data/**'],
-        // Animasi 3D besar, jadi disimpan hanya setelah pernah dibuka.
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.includes('/exercise-data/'),
-            handler: 'CacheFirst',
-            options: { cacheName: 'tenax-animasi', expiration: { maxEntries: 400 } },
-          },
-        ],
       },
     }),
   ],
+  }
 })

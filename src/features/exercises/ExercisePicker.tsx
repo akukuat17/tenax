@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { FIELD } from '../../components/ui/fields'
 import { Modal } from '../../components/ui/Modal'
+import { useLimit } from '../../hooks/useLimit'
 import { filterExercises, MUSCLE_GROUPS } from '../../lib/exerciseFilter'
 import { EQUIPMENT, MUSCLES, type Exercise } from '../../types'
 
@@ -20,6 +21,8 @@ export function ExercisePicker({ exercises, onAdd, onClose }: Props) {
   const [selected, setSelected] = useState<string[]>([])
 
   const shown = filterExercises(exercises, query, muscle, equipment)
+
+  const [limit, more] = useLimit(`${query}|${muscle}|${equipment}`)
 
   const toggle = (id: string) =>
     setSelected((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
@@ -45,7 +48,7 @@ export function ExercisePicker({ exercises, onAdd, onClose }: Props) {
       </div>
 
       <ul className="mt-2 h-[45dvh] space-y-1 overflow-y-auto">
-        {shown.map((item) => (
+        {shown.slice(0, limit).map((item) => (
           <li key={item.id}>
             <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-2 py-1 has-checked:bg-raised">
               <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={selected.includes(item.id)} onChange={() => toggle(item.id)} />
@@ -56,6 +59,9 @@ export function ExercisePicker({ exercises, onAdd, onClose }: Props) {
             </label>
           </li>
         ))}
+        {shown.length > limit && (
+          <li><Button variant="secondary" className="w-full text-sm" onClick={more}>{tr('Tampilkan lebih banyak ({0} lagi)', shown.length - limit)}</Button></li>
+        )}
         {shown.length === 0 && <li className="py-6 text-center text-muted">{tr('Tidak ada latihan yang cocok.')}</li>}
       </ul>
 

@@ -68,7 +68,7 @@ describe('perbandingan benda', () => {
 describe('pengingat cadangan', () => {
   const now = Date.parse('2026-03-01T00:00:00Z')
   const own = Array.from({ length: 5 }, (_, i) => workout(`w${i}`, `2026-02-0${i + 1}T10:00:00Z`, [[1, 1]]))
-  const settings = (patch: Partial<Settings> = {}): Settings => ({ unit: 'kg', theme: 'gelap', defaultRestSeconds: 90, weeklyGoal: 4, keepAwake: true, language: 'id', accent: '#f97316', iconColor: '', background: 'netral', ...patch })
+  const settings = (patch: Partial<Settings> = {}): Settings => ({ unit: 'kg', theme: 'gelap', defaultRestSeconds: 90, weeklyGoal: 4, keepAwake: true, language: 'id', accent: '#f97316', iconColor: '', background: 'netral', figure: 'male', ...patch })
 
   it('muncul setelah lima latihan yang belum dicadangkan', () => {
     expect(needsBackup(own.slice(1), settings(), now)).toBe(false)

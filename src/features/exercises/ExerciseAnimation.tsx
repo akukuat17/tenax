@@ -1,3 +1,4 @@
+import { DATA_URL } from '../../lib/animasi'
 import { tr } from '../../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../components/ui/Button'
@@ -36,12 +37,12 @@ export default function ExerciseAnimation({ animationId, shares, name, mistake }
     const fail = () => alive && setStatus('gagal')
     try {
       current = new ExercisePlayer(canvas, {
-        data: new URL('exercise-data', document.baseURI).href,
+        data: DATA_URL,
         accent: settings.accent,
       })
       player.current = current
       current
-        .load(animationId, 'male', shares)
+        .load(animationId, settings.figure, shares)
         .then((loaded) => alive && loaded && setStatus('siap'))
         .catch(fail)
     } catch {
@@ -54,7 +55,7 @@ export default function ExerciseAnimation({ animationId, shares, name, mistake }
       player.current = null
       canvas.remove()
     }
-  }, [animationId, shares, name, attempt])
+  }, [animationId, shares, name, attempt, settings.figure])
 
   useEffect(() => {
     if (status === 'siap') player.current?.compare(mistake)
@@ -77,7 +78,7 @@ export default function ExerciseAnimation({ animationId, shares, name, mistake }
         <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-muted">
           {status === 'memuat' ? tr('Memuat animasi…') : (
             <>
-              {tr('Animasi tidak bisa dimuat. Periksa koneksi atau dukungan WebGL di perambanmu.')}
+              {tr('Animasi tidak bisa dimuat. Pertama kali dibuka butuh internet.')}
               <Button variant="secondary" onClick={() => setAttempt((n) => n + 1)}>{tr('Coba lagi')}</Button>
             </>
           )}

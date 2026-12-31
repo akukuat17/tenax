@@ -11,7 +11,7 @@ export function BackupReminder({ workouts }: { workouts: Workout[] }) {
   if (!needsBackup(workouts, settings)) return null
 
   return (
-    <Card className="mt-3 !p-4">
+    <Card className="mt-3">
       <h2 className="font-extrabold">{tr('Cadangkan datamu')}</h2>
       <p className="mt-1 text-sm text-muted">{tr('Riwayat latihan hanya ada di perangkat ini. Simpan file cadangannya.')}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">

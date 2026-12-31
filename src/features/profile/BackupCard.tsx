@@ -10,6 +10,7 @@ import { useExercises } from '../../hooks/useExercises'
 import { backupFileName, download, historyToCsv, parseHistoryCsv, parseJson, toJson, type Backup } from '../../lib/backup'
 import { newestFirst } from '../../lib/dates'
 import { exerciseRepository } from '../../storage/repositories/exerciseRepository'
+import { measurementRepository } from '../../storage/repositories/measurementRepository'
 import { profileRepository } from '../../storage/repositories/profileRepository'
 import { routineRepository } from '../../storage/repositories/routineRepository'
 import { workoutRepository } from '../../storage/repositories/workoutRepository'
@@ -20,22 +21,29 @@ export function BackupCard() {
   const toast = useToast()
   const [incoming, setIncoming] = useState<Backup | null>(null)
 
-  const exportJson = () => {
+  const save = (name: string, content: string, type: string) =>
+    download(name, content, type).catch(() => {
+      toast(tr('Berkas tidak bisa dibagikan. Coba lagi.'))
+      return false
+    })
+
+  const exportJson = async () => {
     const data = {
       settings,
       profile: profileRepository.get(),
       customExercises: exerciseRepository.getAll(),
       routines: routineRepository.getAll(),
       workouts: workoutRepository.getAll(),
+      measurements: measurementRepository.getAll(),
     }
-    download(backupFileName('json'), toJson(data), 'application/json')
+    if (!(await save(backupFileName('json'), toJson(data), 'application/json'))) return
     update({ lastBackupAt: new Date().toISOString() })
   }
 
   const exportCsv = () => {
     const workouts = newestFirst(workoutRepository.getAll())
     if (workouts.length === 0) return toast(tr('Belum ada riwayat untuk diekspor.'))
-    download(backupFileName('csv'), historyToCsv(workouts, settings.unit), 'text/csv;charset=utf-8')
+    void save(backupFileName('csv'), historyToCsv(workouts, settings.unit), 'text/csv;charset=utf-8')
   }
 
   const read = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -64,6 +72,7 @@ export function BackupCard() {
       exerciseRepository.saveMany(incoming.customExercises.filter((e) => !builtIn.has(e.id)))
       routineRepository.saveMany(incoming.routines)
       workoutRepository.saveMany(incoming.workouts)
+      if (incoming.measurements?.length) measurementRepository.saveMany(incoming.measurements)
       if (incoming.profile) profileRepository.save(incoming.profile)
       if (Object.keys(incoming.settings).length) update(incoming.settings)
       toast(tr('Data berhasil diimpor'))
@@ -76,7 +85,7 @@ export function BackupCard() {
   const exportButton = 'border border-line !rounded-2xl !px-2 text-sm whitespace-nowrap'
 
   return (
-    <Card className="!p-4">
+    <Card>
       <h2 className="text-xs font-extrabold tracking-wider text-muted uppercase">{tr('Cadangan Data')}</h2>
       <p className="mt-2 text-xs text-muted">
         {settings.lastBackupAt

@@ -121,3 +121,20 @@
 /* Warna ikon pilihan. Ikon di atas bidang beraksen atau bertanda bahaya tetap mengikuti teksnya. */
 :root[data-ikon] .ikon { fill: var(--icon); }
 :root[data-ikon] :is(.bg-accent, .text-on-accent, .text-danger, .border-danger) .ikon { fill: currentColor; }
+
+/* Ruang status bar dan tombol navigasi. Di APK nilainya disuntik Capacitor; di browser umumnya 0. */
+:root {
+  --aman-atas: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --aman-bawah: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+body {
+  padding-top: var(--aman-atas);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--aman-atas);
+  background: var(--bg);
+  z-index: 40;
+}

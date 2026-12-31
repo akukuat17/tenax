@@ -59,7 +59,7 @@ export const INSTRUCTIONS_EN: Record<string, string[]> = {
   "cable-kickback": ["Strap the cable to your ankle and hold the post", "Sweep your leg straight back", "Return slowly, then switch sides"],
   "machine-hip-abduction": ["Sit with the pads on the outside of your knees", "Open your legs as wide as you can", "Close slowly"],
   "standing-calf-raise-machine": ["Stand with your toes on the platform, shoulders under the pads", "Rise as high as you can", "Lower your heels until your calves stretch"],
-  "seated-calf-raise": ["Sit with the pad on your thighs", "Raise your heels as high as you can", "Lower slowly"],
+  "seated-calf-raise": ["Sit on the bench and rest the dumbbells on your thighs", "Raise your heels as high as you can", "Lower slowly"],
   "kettlebell-swing": ["Hinge and swing the kettlebell between your thighs", "Snap your hips forward until it reaches chest height", "Let it fall and repeat"],
   "burpee": ["Squat and put your hands on the floor", "Jump your feet back, then return", "Stand and jump up"],
 }

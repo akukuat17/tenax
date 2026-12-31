@@ -47,7 +47,7 @@ function Bar({ session }: { session: ActiveSession }) {
     <>
     {/* Ruang kosong supaya isi paling bawah bisa digulir ke atas bilah ini. */}
     <div aria-hidden="true" className="h-24" />
-    <div role="region" aria-label={tr('Timer dan sesi')} className="fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 px-3 lg:bottom-4">
+    <div role="region" aria-label={tr('Timer dan sesi')} className="fixed inset-x-0 bottom-[calc(5.5rem+var(--aman-bawah))] z-30 px-3 lg:bottom-4">
         <div className="mx-auto max-w-xl overflow-hidden rounded-2xl border border-accent bg-raised shadow-xl">
           {timer && (
             <div className="h-1 bg-accent" style={{ width: `${Math.min(100, Math.max(0, (left / timer.totalSeconds) * 100))}%` }} />

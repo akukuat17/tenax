@@ -53,7 +53,7 @@ export function TrendCard({ history, range, setParam }: { history: Workout[]; ra
 
   return (
     <div className="min-w-0 space-y-3">
-      <Card className="!p-4">
+      <Card>
         <Dropdown
           label={tr('Pilih latihan')}
           value={selected.id}
@@ -109,7 +109,7 @@ export function TrendCard({ history, range, setParam }: { history: Workout[]; ra
 
       <dl className="grid grid-cols-3 gap-2">
         {tiles.map((tile) => (
-          <div key={tile.key} className="min-w-0 rounded-2xl border border-line bg-surface p-3">
+          <div key={tile.key} className="min-w-0 border-t border-line py-3">
             <dt className="text-xs text-muted">{tile.label}</dt>
             <dd>
               <span className="block text-sm font-extrabold break-words">{tile.best === null ? '—' : `${formatNumber(tile.best)} ${unit}`}</span>

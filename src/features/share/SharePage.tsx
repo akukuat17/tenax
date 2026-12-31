@@ -1,12 +1,11 @@
+import { isNative, shareFile } from '../../lib/native'
 import { tintSvg } from '../../lib/theme'
-import { Dropdown } from '../../components/ui/Dropdown'
 import { LOCALE, tr } from '../../lib/i18n'
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { Button } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
-import { FIELD } from '../../components/ui/fields'
 import { Icon } from '../../components/ui/Icon'
 import { Segmented } from '../../components/ui/Segmented'
 import { useSettings } from '../../context/SettingsContext'
@@ -16,7 +15,8 @@ import { useProfile } from '../../hooks/useProfile'
 import { useWorkouts } from '../../hooks/useWorkouts'
 import { compareVolume } from '../../lib/comparison'
 import { KIND_LABELS, recordsIn } from '../../lib/records'
-import { drawCard, FONT, type CardData, type CardStyle, type Ratio } from '../../lib/shareCard'
+import { drawCard, FONT, TEMPLATES_CARD, type CardData, type CardKind, type CardStyle, type Ratio } from '../../lib/shareCard'
+import { GROUPS, groupSets, setsByMuscle } from '../../lib/muscles'
 import { completedSetCount, workoutVolume } from '../../lib/stats'
 import { formatShortDuration, minutesOf } from '../../lib/time'
 import { formatNumber, formatWeight, fromKg } from '../../lib/units'
@@ -44,23 +44,27 @@ function Share({ workout }: { workout: Workout }) {
   const history = useWorkouts()
   const exercises = useExercises()
   const profile = useProfile()
-  const { unit, accent } = useSettings().settings
+  const { unit, accent, figure } = useSettings().settings
   const toast = useToast()
   const navigate = useNavigate()
   const canvas = useRef<HTMLCanvasElement>(null)
   const file = useRef<File | null>(null)
   const [ratio, setRatio] = useState<Ratio>('9:16')
   const [style, setStyle] = useState<CardStyle>('gelap')
-  const [prMode, setPrMode] = useState(false)
-  const [chosen, setChosen] = useState(0)
+  const [slide, setSlide] = useState(0)
+  const swipe = useRef<number | null>(null)
   const [photo, setPhoto] = useState<ImageBitmap | null>(null)
   const [avatar, setAvatar] = useState<HTMLImageElement | null>(null)
 
   const comparison = useMemo(() => compareVolume(workoutVolume(workout)), [workout])
   const [illustration, setIllustration] = useState<HTMLImageElement | null>(null)
   const records = useMemo(() => recordsIn(workout, history), [workout, history])
-  const record = prMode ? records[chosen] ?? records[0] : undefined
-  const nameOf = (exerciseId: string) => workout.exercises.find((e) => e.exerciseId === exerciseId)?.exerciseName ?? ''
+  const slides = useMemo<CardKind[]>(() => {
+    const [first, ...rest] = TEMPLATES_CARD
+    return [first, ...records.map((_, i) => i), ...rest]
+  }, [records])
+  const kind = slides[Math.min(slide, slides.length - 1)]
+  const go = (step: number) => setSlide((current) => (current + step + slides.length) % slides.length)
 
   useEffect(() => {
     setAvatar(null)
@@ -69,6 +73,21 @@ function Share({ workout }: { workout: Workout }) {
     image.onload = () => setAvatar(image)
     image.src = profile.photo
   }, [profile.photo])
+
+  const sets = useMemo(() => setsByMuscle([workout], exercises), [workout, exercises])
+  const [body, setBody] = useState<CardData['body']>(null)
+  useEffect(() => {
+    let alive = true
+    setBody(null)
+    // Dimuat terpisah supaya pustaka 3D tidak ikut di halaman lain.
+    import('../../lib/body3d')
+      .then((m) => m.bodyImages(figure, sets, accent))
+      .then((images) => alive && setBody(images))
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [figure, sets, accent])
 
   useEffect(() => {
     if (!comparison) return
@@ -101,26 +120,29 @@ function Share({ workout }: { workout: Workout }) {
       profileName: profile.name.trim(),
       comparison: comparison ? { label: comparison.label, image: illustration } : undefined,
       avatar,
-      record: record && {
+      personalBests: records.map((record) => ({
         exercise: workout.exercises.find((e) => e.exerciseId === record.exerciseId)?.exerciseName ?? '',
         kind: KIND_LABELS[record.kind],
         value: formatWeight(record.value, unit),
         gain: tr('+{0} dari sebelumnya', formatWeight(record.value - (record.previousValue ?? 0), unit)),
-      },
+      })),
+      muscles: sets,
+      body,
+      groups: groupSets(sets).map((value, i) => ({ label: GROUPS[i].label, value })),
     }
-  }, [workout, exercises, unit, records, record, profile.name, avatar, comparison, illustration])
+  }, [workout, exercises, unit, records, profile.name, avatar, comparison, illustration, sets, body])
 
   useEffect(() => {
     let cancelled = false
     file.current = null
-    const words = JSON.stringify([data.title, data.subtitle, data.exercises, data.profileName, data.record])
+    const words = JSON.stringify([data.title, data.subtitle, data.exercises, data.profileName, data.personalBests])
     // Huruf harus sudah dimuat sebelum digambar di canvas.
     Promise.all([600, 700, 800].map((weight) => document.fonts.load(`${weight} 40px ${FONT}`, words)))
       .catch(() => undefined)
       .then(() => {
         const element = canvas.current
         if (cancelled || !element) return
-        drawCard(element, data, { ratio, style, photo, accent })
+        drawCard(element, data, { ratio, style, photo, accent, kind })
         // Berkas disiapkan lebih dulu: berbagi harus langsung dipanggil saat tombol ditekan.
         element.toBlob((blob) => {
           if (!cancelled && blob) file.current = new File([blob], `tenax-${workout.startedAt.slice(0, 10)}.png`, { type: 'image/png' })
@@ -129,7 +151,7 @@ function Share({ workout }: { workout: Workout }) {
     return () => {
       cancelled = true
     }
-  }, [data, ratio, style, photo, accent, workout.startedAt])
+  }, [data, ratio, style, photo, accent, kind, workout.startedAt])
 
   const pickPhoto = async (event: ChangeEvent<HTMLInputElement>) => {
     const picked = event.target.files?.[0]
@@ -143,6 +165,7 @@ function Share({ workout }: { workout: Workout }) {
   }
 
   const save = (image: File) => {
+    if (isNative) return void shareFile(image.name, image).catch(() => toast(tr('Berkas tidak bisa dibagikan. Coba lagi.')))
     const url = URL.createObjectURL(image)
     const link = document.createElement('a')
     link.href = url
@@ -155,7 +178,7 @@ function Share({ workout }: { workout: Workout }) {
   const share = async () => {
     const image = file.current
     if (!image) return toast(tr('Gambar masih disiapkan, coba lagi sebentar.'))
-    if (!navigator.canShare?.({ files: [image] })) return save(image)
+    if (isNative || !navigator.canShare?.({ files: [image] })) return save(image)
     try {
       await navigator.share({ files: [image] })
     } catch (error) {
@@ -163,7 +186,24 @@ function Share({ workout }: { workout: Workout }) {
     }
   }
 
-  const secondary = 'border border-line !rounded-2xl'
+  const copyText = async () => {
+    const lines = [
+      `${data.title} - ${data.date}`,
+      `${data.duration} • ${data.volume} ${data.unit} • ${tr('{0} Rekor', data.records)}`,
+      ...data.exercises.map((e) => `${e.sets}× ${e.name}`),
+    ]
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'))
+      toast(tr('Teks disalin'))
+    } catch {
+      toast(tr('Teks tidak bisa disalin di perangkat ini.'))
+    }
+  }
+  const download = () => (file.current ? save(file.current) : toast(tr('Gambar masih disiapkan, coba lagi sebentar.')))
+
+  const best = typeof kind === 'number' ? data.personalBests[kind] : undefined
+  const action = 'flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-line bg-surface px-1 text-center text-xs font-bold'
+  const arrow = 'flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface'
 
   return (
     <>
@@ -175,59 +215,57 @@ function Share({ workout }: { workout: Workout }) {
         <button type="button" onClick={() => navigate(-1)} className="-ml-2 flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-bold text-muted">
           <Icon name="back" className="size-5" />{' '}{tr('Kembali')}
         </button>
-        {/* Kotak-kotak di belakang canvas menandai bagian yang tembus pandang. */}
+        {/* Kotak-kotak di belakang canvas menandai bagian yang tembus pandang. Geser untuk ganti gaya. */}
         <div
-          className={`muncul mx-auto overflow-hidden rounded-3xl shadow-xl ${ratio === '9:16' ? 'max-w-[17rem]' : 'max-w-sm'}`}
+          className={`muncul mx-auto touch-pan-y overflow-hidden rounded-3xl shadow-xl ${ratio === '9:16' ? 'max-w-[17rem]' : 'max-w-sm'}`}
           style={style === 'bening' ? { background: 'repeating-conic-gradient(#3f444d 0 25%, #565c66 0 50%) 0 0 / 24px 24px' } : undefined}
+          onPointerDown={(e) => (swipe.current = e.clientX)}
+          onPointerUp={(e) => {
+            const moved = swipe.current === null ? 0 : e.clientX - swipe.current
+            swipe.current = null
+            if (Math.abs(moved) > 40) go(moved < 0 ? 1 : -1)
+          }}
         >
           <canvas
             ref={canvas}
             className="block h-auto w-full"
             role="img"
             aria-label={
-              data.record
-                ? tr('Kartu rekor: {0}, {1}, {2}', data.record.exercise, data.record.value, data.record.gain)
+              best
+                ? tr('Kartu rekor: {0}, {1}, {2}', best.exercise, best.value, best.gain)
                 : tr('Kartu latihan: {0}, {1} {2}, {3} set, {4}', data.title, data.volume, unit, data.sets, data.duration)
             }
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" className={arrow} aria-label={tr('Kartu sebelumnya')} onClick={() => go(-1)}><Icon name="chevron" className="size-5 rotate-180" /></button>
+          <div className="flex flex-wrap justify-center gap-1.5" aria-hidden="true">
+            {slides.map((item, i) => (
+              <span key={item} className={`size-2 rounded-full ${i === slide ? 'bg-accent' : 'bg-line'}`} />
+            ))}
+          </div>
+          <button type="button" className={arrow} aria-label={tr('Kartu berikutnya')} onClick={() => go(1)}><Icon name="chevron" className="size-5" /></button>
+        </div>
+        <p className="sr-only" aria-live="polite">{tr('Kartu {0} dari {1}', slide + 1, slides.length)}</p>
+
+        <div className="flex justify-center">
           <Segmented
             label={tr('Gaya kartu')}
             value={style}
             options={[{ value: 'gelap', label: tr('Gelap') }, { value: 'terang', label: tr('Terang') }, { value: 'bening', label: tr('Bening') }]}
             onChange={setStyle}
           />
-          <Button
-            variant="secondary"
-            className={`${secondary} ${prMode ? '!bg-accent !text-on-accent' : ''}`}
-            aria-pressed={prMode}
-            disabled={records.length === 0}
-            onClick={() => setPrMode(!prMode)}
-          >
-            {tr('Mode PR')}
-          </Button>
         </div>
-        {records.length === 0 && <p className="text-xs text-muted">{tr('Mode PR aktif kalau sesi ini memecahkan rekor.')}</p>}
-        {prMode && records.length > 1 && (
-          <Dropdown
-            label={tr('Pilih rekor')}
-            className={FIELD}
-            value={chosen}
-            options={records.map((r, i) => ({ value: i, label: `${nameOf(r.exerciseId)}: ${KIND_LABELS[r.kind]}` }))}
-            onChange={setChosen}
-          />
-        )}
 
-        <div className="grid grid-cols-2 gap-2">
-          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-sm font-bold focus-within:ring-2 focus-within:ring-accent">
-            <Icon name="addPhoto" className="size-5" />{' '}{tr('Foto Latar')}
+        <div className={`grid gap-2 ${isNative ? 'grid-cols-3' : 'grid-cols-4'}`}>
+          <button type="button" className={`${action} !border-accent !bg-accent text-on-accent`} onClick={share}><Icon name="share" className="size-5" />{tr('Bagikan')}</button>
+          {!isNative && <button type="button" className={action} onClick={download}><Icon name="download" className="size-5" />{tr('Unduh')}</button>}
+          <button type="button" className={action} onClick={copyText}><Icon name="copy" className="size-5" />{tr('Salin Teks')}</button>
+          <label className={`${action} cursor-pointer focus-within:ring-2 focus-within:ring-accent`}>
+            <Icon name="addPhoto" className="size-5" />{tr('Foto Latar')}
             <input type="file" accept="image/*" aria-label={tr('Pilih foto latar')} className="sr-only" onChange={pickPhoto} />
           </label>
-          <Button className="min-h-12 !rounded-2xl !px-2 text-sm whitespace-nowrap" onClick={share}>
-            <Icon name="share" className="size-5" />{' '}{tr('Bagikan / PNG')}
-          </Button>
         </div>
         {photo && <Button variant="secondary" className="w-full text-sm" onClick={() => setPhoto(null)}>{tr('Lepas foto latar')}</Button>}
         <p className="text-center text-xs text-muted">{tr('Foto diproses di perangkat ini, tidak diunggah.')}</p>

@@ -1,3 +1,4 @@
+import { RoutinePreview } from '../routines/RoutinePreview'
 import { useState } from 'react'
 import { SPLITS } from '../../data/templates'
 import { Icon } from '../../components/ui/Icon'
@@ -16,8 +17,9 @@ function savedSplit() {
 }
 
 /** Rekomendasi latihan, dikelompokkan menurut split. Pilihan terakhir diingat. */
-export function SplitPicks({ onStart }: { onStart: (template: RoutineTemplate) => void }) {
+export function SplitPicks({ title }: { title: string }) {
   const [key, setKey] = useState(savedSplit)
+  const [preview, setPreview] = useState<RoutineTemplate | null>(null)
   const split = SPLITS.find((s) => s.key === key) ?? SPLITS[0]
 
   const choose = (next: string) => {
@@ -31,7 +33,7 @@ export function SplitPicks({ onStart }: { onStart: (template: RoutineTemplate) =
 
   return (
     <section>
-      <h2 className="font-extrabold">{tr('Rekomendasi Untukmu')}</h2>
+      <h2 className="font-extrabold">{title}</h2>
       <div role="group" aria-label={tr('Pilih split')} className="-mx-1 mt-1 flex flex-wrap gap-2 p-1">
         {SPLITS.map((s) => (
           <button
@@ -51,22 +53,21 @@ export function SplitPicks({ onStart }: { onStart: (template: RoutineTemplate) =
       <ul key={split.key} className="hal-muncul mt-2 grid grid-cols-2 gap-3 lg:grid-cols-3">
         {split.days.map((t) => (
           <li key={t.id} className="min-w-0">
-            <div className="bg-obsidian flex h-full min-h-40 flex-col rounded-3xl p-4 text-white">
+            <button type="button" aria-label={tr('Lihat {0}', t.name)} onClick={() => setPreview(t)} className="bg-obsidian flex h-full min-h-40 w-full flex-col items-start rounded-3xl p-4 text-left text-white">
               {t.category && (
-                <span className="self-start rounded-full bg-accent/20 px-2.5 py-1 text-[0.625rem] font-extrabold text-accent">{CATEGORIES[t.category]}</span>
+                <span className="rounded-full bg-accent/20 px-2.5 py-1 text-[0.625rem] font-extrabold text-accent">{CATEGORIES[t.category]}</span>
               )}
-              <h3 className="mt-3 text-sm font-extrabold">{t.name}</h3>
-              <p className="mt-1 text-[0.6875rem] text-muted">{t.description}</p>
-              <div className="mt-auto flex items-end justify-between gap-1 pt-3">
+              <span className="mt-3 text-sm font-extrabold">{t.name}</span>
+              <span className="mt-1 text-[0.6875rem] text-muted">{t.description}</span>
+              <span className="mt-auto flex w-full items-end justify-between gap-1 pt-3">
                 <span className="text-[0.6875rem] text-muted">{t.minutes}{' '}{tr('mnt •')}{' '}{LEVELS[t.level]}</span>
-                <button type="button" aria-label={tr('Mulai {0}', t.name)} onClick={() => onStart(t)} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                  <Icon name="play" className="size-5" />
-                </button>
-              </div>
-            </div>
+                <Icon name="chevron" className="size-5 text-accent" />
+              </span>
+            </button>
           </li>
         ))}
       </ul>
+      {preview && <RoutinePreview routine={preview} template onClose={() => setPreview(null)} />}
     </section>
   )
 }

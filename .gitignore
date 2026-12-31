@@ -1,2 +1,8 @@
 node_modules
 dist
+
+*.keystore
+*.jks
+
+# Animasi diunduh saat dipakai, jangan ikut di-commit.
+public/exercise-data/

@@ -10,7 +10,7 @@ export function ThemeCard() {
   const changed = settings.accent !== DEFAULT_ACCENT || settings.iconColor !== '' || settings.background !== 'netral'
 
   return (
-    <Card className="!p-4">
+    <Card>
       <h2 className="text-xs font-extrabold tracking-wider text-muted uppercase">{tr('Tema')}</h2>
 
       <h3 className="mt-3 text-sm font-extrabold">{tr('Warna aksen')}</h3>

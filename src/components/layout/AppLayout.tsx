@@ -1,3 +1,4 @@
+import { useStreakReminder } from '../../hooks/useStreakReminder'
 import { useSession } from '../../hooks/useSession'
 import { useStreakRisk } from '../../hooks/useStreakRisk'
 import { notifyStreak } from '../../lib/streak'
@@ -17,6 +18,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const atRisk = useStreakRisk()
   const { session } = useSession()
+  useStreakReminder()
   useEffect(() => {
     if (atRisk && !session) void notifyStreak()
   }, [atRisk, session])
@@ -35,10 +37,10 @@ export function AppLayout() {
   }
 
   // Halaman yang sudah mengikuti desain baru punya bilah judul sendiri.
-  const ownHeader = ['/latihan', '/rutinitas', '/sesi', '/selesai', '/riwayat', '/progres', '/profil', '/bagikan', '/koleksi'].some((path) => page.startsWith(path))
+  const ownHeader = ['/latihan', '/rutinitas', '/sesi', '/selesai', '/riwayat', '/progres', '/profil', '/bagikan', '/koleksi', '/statistik', '/ukuran', '/tampilan'].some((path) => page.startsWith(path))
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-[calc(100dvh-var(--aman-atas))]">
       <TopNav />
       {!ownHeader && (
         <header className="flex items-center justify-between px-5 py-2 lg:hidden">
@@ -50,7 +52,7 @@ export function AppLayout() {
         </header>
       )}
 
-      <main className="mx-auto max-w-6xl overflow-x-clip px-5 pt-2 pb-32 lg:px-8 lg:pt-6 lg:pb-12">
+      <main className="mx-auto max-w-6xl overflow-x-clip px-5 pt-2 pb-[calc(8rem+var(--aman-bawah))] lg:px-8 lg:pt-6 lg:pb-12">
         <DamagedNotice />
         <SectionTabs />
         <div key={move.page} className={move.className}>
