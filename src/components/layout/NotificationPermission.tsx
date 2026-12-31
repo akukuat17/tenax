@@ -20,7 +20,7 @@ export function NotificationPermissionButton() {
   const ask = async () => {
     if (!isNative) return setState(await Notification.requestPermission())
     setState(await requestReminderPermission())
-    syncReminder(workouts, session?.startedAt)
+    syncReminder(true, workouts, session?.startedAt)
   }
 
   if (state === 'memeriksa') return null

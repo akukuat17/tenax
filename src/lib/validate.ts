@@ -94,6 +94,8 @@ export function cleanSettings(value: unknown): Partial<Settings> {
     ...(v.unit === 'kg' || v.unit === 'lbs' ? { unit: v.unit } : {}),
     ...(v.theme === 'gelap' || v.theme === 'terang' ? { theme: v.theme } : {}),
     ...(isHex(v.accent) ? { accent: v.accent } : {}),
+    ...(typeof v.streakReminder === 'boolean' ? { streakReminder: v.streakReminder } : {}),
+    ...(typeof v.tutorialSeen === 'boolean' ? { tutorialSeen: v.tutorialSeen } : {}),
     ...(v.figure === 'male' || v.figure === 'female' ? { figure: v.figure } : {}),
     ...(v.iconColor === '' || isHex(v.iconColor) ? { iconColor: v.iconColor } : {}),
     ...(['netral', 'biru', 'hijau', 'ungu', 'merah-muda'].includes(v.background as string) ? { background: v.background as Settings['background'] } : {}),

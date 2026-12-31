@@ -114,6 +114,9 @@ export interface Settings {
   unit: 'kg' | 'lbs'
   /** Model tubuh 3D pada animasi, peta otot, dan kartu bagikan. */
   figure: 'male' | 'female'
+  /** Peringatan streak jam 10 malam. */
+  streakReminder: boolean
+  tutorialSeen: boolean
   theme: 'gelap' | 'terang'
   /** Hex, mis. "#f97316". */
   accent: string

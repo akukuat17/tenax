@@ -21,11 +21,12 @@ let queue: Promise<unknown> = Promise.resolve()
  * Menjadwalkan ulang pengingat di sistem Android, jadi tetap bunyi walau aplikasi ditutup.
  * `sessionStart` adalah waktu mulai sesi yang sedang berjalan.
  */
-export function syncReminder(workouts: Workout[], sessionStart?: string) {
+export function syncReminder(enabled: boolean, workouts: Workout[], sessionStart?: string) {
   if (!isNative) return
   queue = queue
     .then(async () => {
       await LocalNotifications.cancel({ notifications: [{ id: ID }] })
+      if (!enabled) return
       if ((await LocalNotifications.checkPermissions()).display !== 'granted') return
       const at = nextReminder(workouts)
       // Sedang latihan di hari itu: tidak perlu diingatkan.

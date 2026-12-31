@@ -3,7 +3,7 @@ import { cleanSettings } from '../../lib/validate'
 import { storage } from '../adapter'
 import { KEYS } from '../keys'
 
-const DEFAULTS: Settings = { unit: 'kg', theme: 'gelap', defaultRestSeconds: 90, weeklyGoal: 4, keepAwake: true, language: 'id', accent: '#f97316', iconColor: '', background: 'netral', figure: 'male' }
+const DEFAULTS: Settings = { unit: 'kg', theme: 'gelap', defaultRestSeconds: 90, weeklyGoal: 4, keepAwake: true, language: 'id', accent: '#f97316', iconColor: '', background: 'netral', figure: 'male', streakReminder: true, tutorialSeen: false }
 
 /** Utuh kalau tidak ada nilai dikenal yang ditolak `cleanSettings`. */
 const isSettings = (value: unknown): value is Partial<Settings> => {

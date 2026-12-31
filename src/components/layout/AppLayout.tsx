@@ -13,12 +13,15 @@ import { SectionTabs } from './SectionTabs'
 import { SessionBar } from './SessionBar'
 import { ThemeButton } from './ThemeButton'
 import { TopNav } from './TopNav'
+import { Tutorial } from './Tutorial'
+import { useSettings } from '../../context/SettingsContext'
 
 export function AppLayout() {
   const { pathname } = useLocation()
   const atRisk = useStreakRisk()
   const { session } = useSession()
   useStreakReminder()
+  const { settings } = useSettings()
   useEffect(() => {
     if (atRisk && !session) void notifyStreak()
   }, [atRisk, session])
@@ -62,6 +65,7 @@ export function AppLayout() {
 
       <SessionBar />
       <BottomNav />
+      {!settings.tutorialSeen && <Tutorial />}
     </div>
   )
 }

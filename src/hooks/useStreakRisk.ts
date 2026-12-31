@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSettings } from '../context/SettingsContext'
 import { streakAtRisk } from '../lib/streak'
 import { useWorkouts } from './useWorkouts'
 
@@ -15,5 +16,5 @@ export function useStreakRisk() {
       document.removeEventListener('visibilitychange', tick)
     }
   }, [])
-  return streakAtRisk(workouts, now)
+  return useSettings().settings.streakReminder && streakAtRisk(workouts, now)
 }

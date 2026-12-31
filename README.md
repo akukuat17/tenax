@@ -1,62 +1,61 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="88" alt="Logo Tenax">
+<img src="public/favicon.svg" width="96" alt="Logo Tenax">
 
 # Tenax
 
-**Pencatat latihan gym yang ringan, bisa dipakai offline, tanpa akun.**
+**Pencatat latihan gym: ringan, tanpa akun, tanpa iklan.**
+684 gerakan dengan animasi 3D, model pria dan wanita.
 
-### [Buka aplikasinya](https://akukuat17.github.io/tenax/)
+[![Unduh APK](https://img.shields.io/badge/Unduh_APK-Android-f97316?style=for-the-badge&logo=android&logoColor=white)](https://github.com/akukuat17/tenax/releases/latest/download/tenax.apk)
+[![Buka versi web](https://img.shields.io/badge/Buka-versi_web-1f2937?style=for-the-badge&logo=googlechrome&logoColor=white)](https://akukuat17.github.io/tenax/)
+
+**[Panduan pengguna](docs/PANDUAN.md)** · **[Unduh manual book (.docx)](docs/Panduan-Tenax.docx?raw=true)**
 
 </div>
 
-![Tampilan Beranda, Riwayat, Progres, dan Koleksi Benda](docs/tampilan.png)
+---
 
-## Tentang
-
-*Tenax* berasal dari bahasa Latin, artinya "menggenggam erat" atau gigih. Aplikasi ini membantu kamu mencatat setiap set, melihat perkembangan, dan menjaga konsistensi latihan. Semua data tersimpan di perangkatmu sendiri, tanpa server.
+<p align="center">
+  <img src="docs/layar/beranda.jpg" width="24%" alt="Beranda">
+  <img src="docs/layar/sesi.jpg" width="24%" alt="Sesi latihan">
+  <img src="docs/layar/animasi.jpg" width="24%" alt="Animasi 3D">
+  <img src="docs/layar/tubuh.jpg" width="24%" alt="Distribusi otot">
+</p>
+<p align="center">
+  <img src="docs/layar/rutinitas.jpg" width="24%" alt="Rutinitas">
+  <img src="docs/layar/progres.jpg" width="24%" alt="Progres">
+  <img src="docs/layar/ukuran.jpg" width="24%" alt="Ukuran badan">
+  <img src="docs/layar/bagikan.jpg" width="24%" alt="Kartu bagikan">
+</p>
 
 ## Fitur
 
-- **Catat sesi latihan:** tipe set, data latihan sebelumnya, dan timer istirahat.
-- **680+ gerakan (termasuk peregangan), model pria dan wanita** dengan filter, pencarian, animasi 3D, dan gerakan buatan sendiri. Animasi diunduh saat pertama dibuka lalu disimpan di perangkat (atau unduh semuanya lewat Profil → Tampilan), jadi aplikasinya kecil.
-- **Rutinitas dan split siap pakai:** PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro Split, dan Arnold Split.
-- **Riwayat dan progres:** kalender, grafik, estimasi 1RM, dan deteksi rekor otomatis.
-- **Streak harian** dengan jatah rest 2 hari dan peringatan jam 10 malam.
-- **Perbandingan benda:** total angkatanmu setara berapa mobil, gajah, atau paus.
-- **Kartu bagikan** ukuran 9:16 dan 1:1, bisa pakai foto sendiri.
-- **Tema:** mode gelap/terang serta warna aksen, ikon, dan latar pilihanmu.
-- **Dua bahasa:** Indonesia dan Inggris.
-- **Cadangan data:** ekspor JSON/CSV dan impor JSON.
+| | |
+|---|---|
+| **Catat latihan** | Tipe set, data sesi sebelumnya, timer istirahat, deteksi rekor |
+| **Gerakan** | 684 gerakan termasuk peregangan, animasi 3D, kesalahan umum, gerakan buatan sendiri |
+| **Rutinitas** | PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro Split, Arnold Split, atau susun sendiri |
+| **Progres** | Kalender, grafik, estimasi 1RM, peta otot 3D, ukuran badan |
+| **Motivasi** | Streak harian, target mingguan, perbandingan benda, kartu bagikan |
+| **Tampilan** | Gelap/terang, warna tema, model pria/wanita, Indonesia/Inggris |
+| **Data** | Tersimpan di perangkat, ekspor JSON/CSV, impor JSON |
 
 ## Pasang di HP
 
-| Perangkat | Cara |
-|---|---|
-| Android | Buka di Chrome, menu ⋮, **Instal aplikasi** |
-| iPhone | Buka di Safari, **Bagikan**, **Tambah ke Layar Utama** |
+**Android:** ketuk **Unduh APK** di atas, buka berkasnya, izinkan pemasangan dari sumber ini, lalu **Instal**.
 
-Setelah terpasang, aplikasi bisa dibuka tanpa internet.
+**iPhone:** buka [versi web](https://akukuat17.github.io/tenax/) di Safari, **Bagikan**, **Tambah ke Layar Utama**.
 
-### APK Android
-
-[Unduh tenax.apk](https://github.com/akukuat17/tenax/releases/latest/download/tenax.apk), buka berkasnya di HP, lalu izinkan pemasangan dari sumber ini. Semua isi aplikasi sudah ada di dalam APK, jadi pemakaian pertama pun tidak butuh internet. Versi baru dipasang dengan mengunduh APK terbaru.
-
-Data APK terpisah dari versi web. Untuk pindah, ekspor JSON di versi web lalu impor di APK.
+> Animasi 3D diunduh saat pertama dibuka lalu disimpan di perangkat, jadi aplikasinya kecil. Untuk dipakai penuh tanpa internet: **Profil → Tampilan → Unduh semua** (sekitar 180 MB per model).
 
 ## Privasi
 
-Tidak ada akun, iklan, atau pelacak. Data latihan hanya ada di browser perangkatmu, jadi **ekspor cadangan secara berkala**: menghapus data browser juga menghapus riwayat latihan.
+Tidak ada akun, iklan, atau pelacak, dan data latihan tidak dikirim ke mana pun. Internet hanya dipakai untuk mengunduh animasi dari GitHub. **Cadangkan data secara berkala:** menghapus aplikasi atau data browser juga menghapus riwayat.
 
-Pengingat streak di APK tetap muncul walau aplikasi ditutup. Di versi web, hanya selama aplikasi masih terbuka.
+## Untuk pengembang
 
-## Teknologi
-
-React, TypeScript, Vite, Tailwind CSS, Recharts, three.js, PWA, dan Capacitor.
-
-## Menjalankan di komputer
-
-Butuh Node.js 22 atau lebih baru.
+React, TypeScript, Vite, Tailwind CSS, Recharts, three.js, PWA, dan Capacitor. Butuh Node.js 22 atau lebih baru.
 
 ```bash
 git clone https://github.com/akukuat17/tenax.git
@@ -65,19 +64,14 @@ npm install
 npm run dev       # pengembangan
 npm test          # tes otomatis
 npm run build     # cek tipe dan build produksi
-npm run preview   # coba hasil build, termasuk mode offline
 ```
 
-Untuk mencoba tanpa mengisi data sendiri, ketuk **Muat data contoh** di Beranda.
-
-Setiap push ke `main` otomatis dites, dibuild, dan dipublikasikan ke GitHub Pages.
-
-## Membangun APK
-
-APK dibangun di GitHub: tab **Actions**, **APK Android**, **Run workflow**. Hasilnya muncul di **Releases**. Perlu dua secret di repo: `KEYSTORE_BASE64` dan `KEYSTORE_PASSWORD` (kunci tanda tangan, jangan pernah di-commit).
+- Push ke `main` otomatis dites dan dipublikasikan ke GitHub Pages.
+- APK: tab **Actions → APK Android → Run workflow**. Perlu secret `KEYSTORE_BASE64` dan `KEYSTORE_PASSWORD`.
+- Manual book dibuat ulang dengan `npm install --no-save docx && node scripts/buat-panduan.cjs`.
 
 ## Kredit
 
-- Animasi 3D: [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises), lisensi MIT.
+- Animasi 3D: [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises), lisensi MIT ([salinan lisensi](public/lisensi-animasi.txt)).
 - Font Plus Jakarta Sans (SIL OFL).
 - Ikon Material Symbols (Apache 2.0).

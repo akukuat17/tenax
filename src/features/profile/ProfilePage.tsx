@@ -71,13 +71,26 @@ export function ProfilePage() {
             />
           </Row>
           <Row icon="bell" title={tr('Pengingat Streak')} hint={isNative ? tr('Jam 22.00, walau aplikasi ditutup') : tr('Jam 22.00, selama aplikasi terbuka')}>
-            <NotificationPermissionButton />
+            <Segmented
+              label={tr('Pengingat Streak')}
+              value={settings.streakReminder ? 'ya' : 'tidak'}
+              options={[{ value: 'ya', label: tr('Ya') }, { value: 'tidak', label: tr('Tidak') }]}
+              onChange={(value) => update({ streakReminder: value === 'ya' })}
+            />
           </Row>
+          {settings.streakReminder && (
+            <Row icon="bell" title={tr('Izin Notifikasi')} hint={tr('Supaya pengingat bisa muncul')}>
+              <NotificationPermissionButton />
+            </Row>
+          )}
           <Row icon="bolt" title={tr('Target Mingguan')} hint={tr('Sesi per minggu')}>
             <Counter label={tr('target mingguan')} value={settings.weeklyGoal} text={`${settings.weeklyGoal}×`} min={1} max={14} step={1} onChange={(weeklyGoal) => update({ weeklyGoal })} />
           </Row>
         </Card>
         <BackupCard />
+        <button type="button" onClick={() => update({ tutorialSeen: false })} className="min-h-11 w-full rounded-full bg-raised text-sm font-extrabold">
+          {tr('Lihat tutorial lagi')}
+        </button>
         <p className="text-center text-xs text-muted">{tr('Semua data hanya tersimpan di perangkat ini.')}</p>
       </div>
     </>
