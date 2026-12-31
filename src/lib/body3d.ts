@@ -4,6 +4,7 @@ import { Library, Skin, type Sex } from '../vendor/exercise-player'
 import { DATA_URL } from './animasi'
 import { intensity } from './bodyMap'
 import type { MuscleSets } from './muscles'
+import { SILVER } from './theme'
 
 /** Gerakan yang dipakai untuk posisi berdiri diam. */
 const POSE = 'dumbbell-shrug'
@@ -110,7 +111,8 @@ export async function createBody(sex: Sex) {
     }
     for (let i = 0; i < count; i++) weights[i] = sum[skin.weld[i]] / Math.max(1, share[skin.weld[i]])
     geometry.getAttribute('paint').needsUpdate = true
-    tint.value.set(color)
+    // Perak tidak terlihat di atas model yang terang, jadi ototnya diberi warna grafit.
+    tint.value.set(color === SILVER ? '#33333a' : color)
     draw()
   }
 

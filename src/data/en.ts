@@ -1,5 +1,6 @@
 /** Terjemahan Inggris. Kuncinya teks bahasa Indonesia yang dipakai di kode. */
 export const EN: Record<string, string> = {
+  "Perak": "Silver",
   "Ikon aplikasi": "App icon",
   "Barbel": "Barbell",
   "Panah": "Arrow",

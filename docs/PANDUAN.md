@@ -105,6 +105,7 @@ Profil, lalu Tampilan:
 - Mode gelap atau terang.
 - Model tubuh pria atau wanita.
 - Unduh semua: simpan seluruh animasi (sekitar 180 MB per model, sebaiknya pakai Wi-Fi).
+- Ikon aplikasi: barbel atau panah. Di Android berganti setelah aplikasi ditutup atau diminimalkan.
 - Warna aksen, ikon, dan latar.
 
 ## 14. Streak dan pengingat

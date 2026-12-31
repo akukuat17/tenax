@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="96" alt="Logo Tenax">
+<img src="public/favicon.svg" width="112" alt="Ikon Tenax, desain barbel">&nbsp;&nbsp;
+<img src="public/favicon-panah.svg" width="112" alt="Ikon Tenax, desain panah">
 
 # Tenax
 
@@ -38,7 +39,7 @@
 | **Rutinitas** | PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro Split, Arnold Split, atau susun sendiri |
 | **Progres** | Kalender, grafik, estimasi 1RM, peta otot 3D, ukuran badan |
 | **Motivasi** | Streak harian, target mingguan, perbandingan benda, kartu bagikan |
-| **Tampilan** | Gelap/terang, warna tema, model pria/wanita, Indonesia/Inggris |
+| **Tampilan** | Dua pilihan ikon, gelap/terang, warna tema, model pria/wanita, Indonesia/Inggris |
 | **Data** | Tersimpan di perangkat, ekspor JSON/CSV, impor JSON |
 
 ## Pasang di HP

@@ -46,7 +46,7 @@ const SECTIONS = [
   ['Kartu bagikan', 'bagikan', ['Sesudah latihan, ketuk Bagikan. Geser untuk memilih kartu, atur rasio 9:16 atau 1:1 dan gaya Gelap, Terang, atau Bening, lalu Bagikan, Unduh, atau Salin Teks.']],
   ['Tampilan dan animasi offline', 'tampilan', [
     'Profil, lalu Tampilan:',
-    { list: ['Mode gelap atau terang.', 'Model tubuh pria atau wanita.', 'Unduh semua: simpan seluruh animasi (sekitar 180 MB per model, sebaiknya pakai Wi-Fi).', 'Warna aksen, ikon, dan latar.'] },
+    { list: ['Mode gelap atau terang.', 'Model tubuh pria atau wanita.', 'Unduh semua: simpan seluruh animasi (sekitar 180 MB per model, sebaiknya pakai Wi-Fi).', 'Ikon aplikasi: barbel atau panah. Di Android berganti setelah aplikasi ditutup atau diminimalkan.', 'Warna aksen, ikon, dan latar.'] },
   ]],
   ['Streak dan pengingat', 'pengingat', [
     { list: ['Streak bertambah tiap hari kamu latihan.', 'Libur 1 sampai 2 hari dihitung rest, streak tidak putus.', 'Kalau jatah rest habis, pengingat muncul jam 22.00.', 'Matikan di Profil, Pengingat Streak, pilih Tidak.', 'Kalau dinyalakan, ketuk Aktifkan pada Izin Notifikasi.'] },

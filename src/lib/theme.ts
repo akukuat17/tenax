@@ -2,7 +2,11 @@ import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import type { Settings } from '../types'
 import { tr } from './i18n'
 
+/** Warna bawaan ilustrasi (lihat tintSvg). */
 export const DEFAULT_ACCENT = '#f97316'
+/** Aksen perak, senada dengan ikonnya. Di mode terang menjadi grafit. */
+export const SILVER = '#d4d4d8'
+export const shownAccent = (accent: string, theme: Settings['theme']) => (accent === SILVER && theme === 'terang' ? '#27272a' : accent)
 
 /** Pilihan warna siap pakai; warna lain lewat pemilih warna. */
 export const SWATCHES = [
@@ -14,6 +18,7 @@ export const SWATCHES = [
   { value: '#06b6d4', label: tr('Toska') },
   { value: '#22c55e', label: tr('Hijau') },
   { value: '#eab308', label: tr('Kuning') },
+  { value: SILVER, label: tr('Perak') },
 ]
 
 type Surface = { bg: string; surface: string; raised: string; line: string }
@@ -93,7 +98,8 @@ export function tintSvg(svg: string, accent: string) {
     .replaceAll('#431407', mix(accent, '#000000', 0.75))
 }
 
-export function applyTheme({ theme, accent, iconColor, background }: Settings) {
+export function applyTheme({ theme, accent: chosen, iconColor, background }: Settings) {
+  const accent = shownAccent(chosen, theme)
   const root = document.documentElement
   root.dataset.theme = theme
   const surface = BACKGROUNDS.find((b) => b.value === background)?.[theme]
