@@ -1,5 +1,9 @@
 /** Terjemahan Inggris. Kuncinya teks bahasa Indonesia yang dipakai di kode. */
 export const EN: Record<string, string> = {
+  "Ikon aplikasi": "App icon",
+  "Barbel": "Barbell",
+  "Panah": "Arrow",
+  "Di Android, ikon berganti setelah aplikasi ditutup atau diminimalkan. Di web, hanya ikon tab yang langsung berganti.": "On Android the icon changes after you close or minimize the app. On the web only the tab icon changes right away.",
   "Oranye": "Orange",
   "Merah": "Red",
   "Merah muda": "Pink",

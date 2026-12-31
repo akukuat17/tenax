@@ -5,6 +5,7 @@ import { notifyStreak } from '../../lib/streak'
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Logo } from '../brand/Logo'
+import { applyAppIcon } from '../../lib/appIcon'
 import { BottomNav } from './BottomNav'
 import { DamagedNotice } from './DamagedNotice'
 import { rankOf } from './nav'
@@ -22,6 +23,9 @@ export function AppLayout() {
   const { session } = useSession()
   useStreakReminder()
   const { settings } = useSettings()
+  useEffect(() => {
+    applyAppIcon(settings.appIcon)
+  }, [settings.appIcon])
   useEffect(() => {
     if (atRisk && !session) void notifyStreak()
   }, [atRisk, session])

@@ -114,6 +114,7 @@ export interface Settings {
   unit: 'kg' | 'lbs'
   /** Model tubuh 3D pada animasi, peta otot, dan kartu bagikan. */
   figure: 'male' | 'female'
+  appIcon: 'barbel' | 'panah'
   /** Peringatan streak jam 10 malam. */
   streakReminder: boolean
   tutorialSeen: boolean

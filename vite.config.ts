@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
     VitePWA({
       disable: android,
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-180.png'],
+      includeAssets: ['favicon.svg', 'favicon-panah.svg', 'icons/apple-touch-180.png', 'icons/apple-touch-180-panah.png'],
       manifest: {
         name: 'tenax — Pencatat Latihan',
         short_name: 'tenax',
