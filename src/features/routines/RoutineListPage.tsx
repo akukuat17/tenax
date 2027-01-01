@@ -1,5 +1,6 @@
 import { SplitPicks } from '../home/SplitPicks'
 import { RoutinePreview } from './RoutinePreview'
+import { useSwap } from './useSwap'
 import { tr } from '../../lib/i18n'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -121,6 +122,11 @@ interface FeaturedProps {
 }
 
 function Featured({ routine, exercises, onStart, onDuplicate, onDelete }: FeaturedProps) {
+  const toast = useToast()
+  const { swap, picker } = useSwap(routine, (next) => {
+    routineRepository.save(next)
+    toast(tr('Gerakan diganti'))
+  })
   const iconButton = 'flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white/10'
   return (
     <Card dark className="!p-4 sm:!p-5" aria-label={tr('Rutinitas {0}', routine.name)}>
@@ -138,9 +144,10 @@ function Featured({ routine, exercises, onStart, onDuplicate, onDelete }: Featur
         {routine.exercises.map((item, index) => {
           const exercise = exercises.get(item.exerciseId)
           return (
-            <li key={item.id} className="flex justify-between gap-3">
+            <li key={item.id} className="flex items-center justify-between gap-2">
               <span className="min-w-0 font-bold">{index + 1}. {exercise?.name ?? tr('Latihan terhapus')}</span>
-              <span className="shrink-0 text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              <span className="ml-auto shrink-0 text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              <button type="button" aria-label={tr('Ganti {0}', exercise?.name ?? '')} onClick={() => swap(item.id)} className={`${iconButton} !size-9`}><Icon name="swap" className="size-4" /></button>
             </li>
           )
         })}
@@ -153,6 +160,7 @@ function Featured({ routine, exercises, onStart, onDuplicate, onDelete }: Featur
         <button type="button" aria-label={tr('Duplikat rutinitas')} onClick={onDuplicate} className={iconButton}><Icon name="copy" className="size-5" /></button>
         <button type="button" aria-label={tr('Hapus rutinitas')} onClick={onDelete} className={`${iconButton} text-[#ff8f8f]`}><Icon name="trash" className="size-5" /></button>
       </div>
+      {picker}
     </Card>
   )
 }

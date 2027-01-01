@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
@@ -10,9 +11,11 @@ import { tr } from '../../lib/i18n'
 import { duplicateRoutine, formatTarget, restSummary } from '../../lib/routine'
 import { routineRepository } from '../../storage/repositories/routineRepository'
 import type { Routine } from '../../types'
+import { useSwap } from './useSwap'
 
 /** Isi rutinitas dulu, baru pilih: mulai, ubah, atau salin. */
-export function RoutinePreview({ routine, template = false, onClose }: { routine: Routine; template?: boolean; onClose: () => void }) {
+export function RoutinePreview({ routine: initial, template = false, onClose }: { routine: Routine; template?: boolean; onClose: () => void }) {
+  const [routine, setRoutine] = useState(initial)
   const exercises = useExercises()
   const routines = useRoutines()
   const start = useStartSession()
@@ -20,8 +23,15 @@ export function RoutinePreview({ routine, template = false, onClose }: { routine
   const toast = useToast()
   const byId = new Map(exercises.map((e) => [e.id, e]))
 
+  // Rutinitas sendiri langsung tersimpan; rekomendasi hanya berubah di sini sampai disalin.
+  const { swap, picker } = useSwap(routine, (next) => {
+    if (!template) routineRepository.save(next)
+    setRoutine(next)
+    toast(template ? tr('Tekan Salin untuk menyimpan perubahan ini.') : tr('Gerakan diganti'))
+  })
+
   const edit = () =>
-    template ? navigate('/rutinitas/baru', { state: { dari: routine.id } }) : navigate(`/rutinitas/${routine.id}`)
+    template ? navigate('/rutinitas/baru', { state: { dari: routine.id, latihan: routine.exercises } }) : navigate(`/rutinitas/${routine.id}`)
 
   const copy = () => {
     const names = routines.map((r) => r.name)
@@ -47,6 +57,7 @@ export function RoutinePreview({ routine, template = false, onClose }: { routine
   }
 
   return (
+    <>
     <Modal title={routine.name} onClose={onClose}>
       <p className="mt-1 text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</p>
       {routine.description && <p className="mt-1 text-sm text-muted">{routine.description}</p>}
@@ -56,7 +67,8 @@ export function RoutinePreview({ routine, template = false, onClose }: { routine
           return (
             <li key={item.id} className="flex items-center justify-between gap-3 py-3 text-sm">
               <span className="min-w-0 font-bold">{index + 1}. {exercise?.name ?? tr('Latihan terhapus')}</span>
-              <span className="shrink-0 text-xs text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              <span className="ml-auto shrink-0 text-xs text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              <button type="button" aria-label={tr('Ganti {0}', exercise?.name ?? '')} onClick={() => swap(item.id)} className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised"><Icon name="swap" className="size-5" /></button>
             </li>
           )
         })}
@@ -73,5 +85,7 @@ export function RoutinePreview({ routine, template = false, onClose }: { routine
         </Button>
       </div>
     </Modal>
+    {picker}
+    </>
   )
 }

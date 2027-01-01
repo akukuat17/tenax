@@ -75,6 +75,7 @@ function Start() {
 type Pending =
   | { kind: 'set'; exerciseId: string; setId: string }
   | { kind: 'latihan'; exerciseId: string; name: string }
+  | { kind: 'ganti'; exerciseId: string; name: string }
   | { kind: 'buang' }
   | { kind: 'selesai'; unchecked: number }
 
@@ -88,6 +89,7 @@ function Active({ session }: { session: ActiveSession }) {
   const navigate = useNavigate()
   const now = useNow(1000)
   const [picking, setPicking] = useState(false)
+  const [swapping, setSwapping] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   // undefined = ikuti gerakan pertama yang belum tuntas; null = semua dilipat.
   const [opened, setOpened] = useState<string | null | undefined>(undefined)
@@ -147,9 +149,16 @@ function Active({ session }: { session: ActiveSession }) {
     setPending({ kind: 'selesai', unchecked: total - completedSetCount(session) })
   }
 
+  const target = session.exercises.find((e) => e.id === swapping)
+
+  // Set yang sudah dicentang akan hilang, jadi ditanyakan dulu.
+  const askSwap = (e: WorkoutExercise) =>
+    e.sets.some((set) => set.completed) ? setPending({ kind: 'ganti', exerciseId: e.id, name: e.exerciseName }) : setSwapping(e.id)
+
   const confirm = () => {
     if (!pending) return
     if (pending.kind === 'selesai') return finish()
+    if (pending.kind === 'ganti') setSwapping(pending.exerciseId)
     if (pending.kind === 'buang') setSession(null)
     if (pending.kind === 'latihan') update((s) => ({ ...s, exercises: s.exercises.filter((e) => e.id !== pending.exerciseId) }))
     if (pending.kind === 'set') patchExercise(pending.exerciseId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== pending.setId) }))
@@ -159,6 +168,7 @@ function Active({ session }: { session: ActiveSession }) {
   const dialog = pending && {
     set: { title: tr('Hapus set?'), message: tr('Isi set ini akan hilang.'), label: tr('Hapus') },
     latihan: { title: tr('Hapus latihan?'), message: pending.kind === 'latihan' ? tr('"{0}" dan semua setnya akan dikeluarkan dari sesi.', pending.name) : '', label: tr('Hapus') },
+    ganti: { title: tr('Ganti latihan?'), message: pending.kind === 'ganti' ? tr('Set yang sudah dicentang untuk "{0}" akan dihapus.', pending.name) : '', label: tr('Ganti') },
     buang: { title: tr('Buang sesi?'), message: tr('Seluruh catatan sesi ini akan hilang.'), label: tr('Buang') },
     selesai: {
       title: tr('Selesaikan latihan?'),
@@ -224,6 +234,7 @@ function Active({ session }: { session: ActiveSession }) {
           let number = 0
           return (
             <section key={exercise.id} className="rounded-3xl border border-line bg-surface p-3">
+              <div className="flex items-center gap-1">
               <button type="button" aria-expanded={open} onClick={() => setOpened(open ? null : exercise.id)} className="flex min-h-12 w-full items-center gap-3 text-left">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-raised text-sm font-extrabold">{index + 1}</span>
                 <span className="min-w-0 flex-1">
@@ -235,6 +246,8 @@ function Active({ session }: { session: ActiveSession }) {
                   <span className="sr-only">{done ? tr('Tuntas') : tr('Belum tuntas')}</span>
                 </span>
               </button>
+              <button type="button" className={iconButton} aria-label={tr('Ganti {0}', exercise.exerciseName)} onClick={() => askSwap(exercise)}><Icon name="swap" /></button>
+              </div>
 
               {open && (
                 <>
@@ -322,6 +335,20 @@ function Active({ session }: { session: ActiveSession }) {
               exercises: [...s.exercises, ...selected.map((e) => newWorkoutExercise(e, settings.defaultRestSeconds))],
             }))
             setPicking(false)
+          }}
+        />
+      )}
+      {target && (
+        <ExercisePicker
+          exercises={exercises}
+          replace={exercises.find((e) => e.id === target.exerciseId)}
+          onClose={() => setSwapping(null)}
+          onAdd={([next]) => {
+            const keep = next.measure === target.measure ? target.targetReps : undefined
+            const fresh = newWorkoutExercise(next, target.restSeconds, target.sets.length, keep)
+            fresh.sets = fresh.sets.map((set, i) => ({ ...set, type: target.sets[i].type }))
+            patchExercise(target.id, () => ({ ...fresh, id: target.id }))
+            setSwapping(null)
           }}
         />
       )}

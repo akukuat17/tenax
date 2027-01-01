@@ -16,7 +16,7 @@ import { useToast } from '../../context/ToastContext'
 import { useExercises } from '../../hooks/useExercises'
 import { useRoutines } from '../../hooks/useRoutines'
 import { createId } from '../../lib/id'
-import { LIMITS, move, newRoutineExercise } from '../../lib/routine'
+import { LIMITS, move, newRoutineExercise, swapExercise } from '../../lib/routine'
 import { routineRepository } from '../../storage/repositories/routineRepository'
 import { CATEGORIES, type Category, type Routine, type RoutineExercise } from '../../types'
 import { ExercisePicker } from '../exercises/ExercisePicker'
@@ -44,11 +44,12 @@ function Editor({ routine }: { routine?: Routine }) {
   const toast = useToast()
   const { settings } = useSettings()
   // Dibuka dari rekomendasi: isian awal diambil dari templat, disimpan sebagai rutinitas baru.
-  const from = (useLocation().state as { dari?: string } | null)?.dari
+  const state = useLocation().state as { dari?: string; latihan?: RoutineExercise[] } | null
+  const from = state?.dari
   const [source] = useState(() => {
     if (routine) return routine
     const template = TEMPLATES.find((t) => t.id === from)
-    return template && { ...template, exercises: template.exercises.map((item) => ({ ...item, id: createId() })) }
+    return template && { ...template, exercises: (state?.latihan ?? template.exercises).map((item) => ({ ...item, id: createId() })) }
   })
   const [name, setName] = useState(source?.name ?? '')
   const [category, setCategory] = useState<Category | ''>(source?.category ?? '')
@@ -56,6 +57,7 @@ function Editor({ routine }: { routine?: Routine }) {
   const [items, setItems] = useState<RoutineExercise[]>(source?.exercises ?? [])
   const [picking, setPicking] = useState(false)
   const [error, setError] = useState('')
+  const [swapping, setSwapping] = useState<string | null>(null)
   const snapshot = JSON.stringify([name, category, description, items])
   const [initial] = useState(snapshot)
   const saved = useRef(false)
@@ -97,6 +99,9 @@ function Editor({ routine }: { routine?: Routine }) {
     navigate('/rutinitas')
   }
 
+  const target = items.find((item) => item.id === swapping)
+  const old = target && byId.get(target.exerciseId)
+
   const iconButton = 'flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-raised disabled:opacity-40'
 
   return (
@@ -137,6 +142,7 @@ function Editor({ routine }: { routine?: Routine }) {
             <li key={item.id} className="rounded-3xl border border-line bg-surface p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="min-w-full flex-1 font-bold sm:min-w-0">{index + 1}. {label}</h2>
+                <button type="button" className={iconButton} aria-label={tr('Ganti {0}', label)} onClick={() => setSwapping(item.id)}><Icon name="swap" /></button>
                 <button type="button" className={iconButton} disabled={index === 0} aria-label={tr('Naikkan {0}', label)} onClick={() => setItems(move(items, index, index - 1))}><Icon name="up" /></button>
                 <button type="button" className={iconButton} disabled={index === items.length - 1} aria-label={tr('Turunkan {0}', label)} onClick={() => setItems(move(items, index, index + 1))}><Icon name="down" /></button>
                 <button type="button" className={`${iconButton} text-danger`} aria-label={tr('Keluarkan {0}', label)} onClick={() => setItems(items.filter((x) => x.id !== item.id))}><Icon name="trash" /></button>
@@ -188,6 +194,17 @@ function Editor({ routine }: { routine?: Routine }) {
             ])
             setError('')
             setPicking(false)
+          }}
+        />
+      )}
+      {target && (
+        <ExercisePicker
+          exercises={exercises}
+          replace={old ?? undefined}
+          onClose={() => setSwapping(null)}
+          onAdd={([next]) => {
+            patch(target.id, swapExercise(target, next.id, old?.measure === 'detik', next.measure === 'detik'))
+            setSwapping(null)
           }}
         />
       )}

@@ -17,6 +17,12 @@ export const newRoutineExercise = (exerciseId: string, restSeconds: number, time
   restSeconds,
 })
 
+/** Ganti gerakan tanpa mengubah set dan istirahat. Target diulang bila satuannya beda (repetisi/detik). */
+export function swapExercise(item: RoutineExercise, exerciseId: string, wasTimed: boolean, timed: boolean): RoutineExercise {
+  if (wasTimed === timed) return { ...item, exerciseId }
+  return { ...item, exerciseId, targetReps: timed ? 30 : 10, targetRepsMax: undefined }
+}
+
 export function move<T>(list: T[], from: number, to: number): T[] {
   if (to < 0 || to >= list.length) return list
   const next = [...list]

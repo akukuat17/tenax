@@ -1,138 +1,197 @@
+<img src="sampul.jpg" width="320" alt="Sampul buku panduan Tenax">
+
 # Panduan Pengguna Tenax
 
-Tenax adalah pencatat latihan gym tanpa akun. Panduan ini menjelaskan cara memakainya.
+## 1. Pasang aplikasi
 
-## 1. Memasang aplikasi
+Android memakai APK, iPhone memakai versi web.
 
-Android (APK):
+1. **Android: buka tautan di HP.** https://github.com/akukuat17/tenax/releases/latest/download/tenax.apk
+2. **Ketuk berkas tenax.apk.** Ada di folder Unduhan atau di notifikasi.
+3. **Izinkan pemasangan.** Kalau diminta, nyalakan "Izinkan dari sumber ini".
+4. **Ketuk Instal, lalu Buka.** Tutorial singkat muncul sekali.
+5. **iPhone: buka di Safari.** https://akukuat17.github.io/tenax/
+6. **Ketuk Bagikan, lalu Tambah ke Layar Utama.** Buka Tenax dari ikonnya.
 
-1. Buka tautan ini di HP: https://github.com/akukuat17/tenax/releases/latest/download/tenax.apk
-2. Ketuk berkas tenax.apk yang sudah terunduh.
-3. Kalau diminta, izinkan pemasangan dari sumber tidak dikenal.
-4. Ketuk Instal, lalu Buka.
+> Data di APK dan di versi web terpisah. Pindahkan dengan Ekspor JSON lalu Impor Data.
 
-iPhone atau tanpa memasang APK: buka https://akukuat17.github.io/tenax/ di Safari atau Chrome, lalu pilih Tambah ke Layar Utama atau Instal aplikasi.
+## 2. Kenali menu
 
-Data di APK terpisah dari data di versi web. Untuk memindahkannya, pakai Ekspor JSON lalu Impor Data.
+Lima tombol di bagian bawah layar.
 
-## 2. Pertama kali dibuka
+<img src="panel/cara-menu.jpg" width="280" alt="Kenali menu">
 
-<img src="layar/tutorial.jpg" width="260" alt="Pertama kali dibuka">
+1. **Beranda.** Ringkasan minggu ini, streak, dan rekomendasi program.
+2. **Latihan.** Daftar 684 gerakan dan rutinitasmu.
+3. **Tombol +.** Mulai latihan, atau kembali ke latihan yang sedang jalan.
+4. **Riwayat.** Latihan yang sudah selesai dan grafik progres.
+5. **Profil.** Statistik, ukuran badan, tampilan, dan cadangan data.
 
-Tutorial singkat muncul sekali. Ketuk Lanjut untuk membacanya atau Lewati. Untuk melihatnya lagi: Profil, lalu Lihat tutorial lagi.
+> Baru mencoba? Ketuk Muat data contoh di Beranda. Data contoh bisa dihapus lagi.
 
-Mau melihat-lihat dulu? Ketuk Muat data contoh di Beranda. Data contoh bisa dihapus lagi kapan saja lewat Hapus data contoh.
+## 3. Mulai latihan
 
-## 3. Beranda
+Dari nol atau dari rutinitas.
 
-<img src="layar/beranda.jpg" width="260" alt="Beranda">
+<img src="panel/cara-mulai.jpg" width="280" alt="Mulai latihan">
 
-- Ringkasan minggu ini atau minggu lalu: sesi, volume, waktu aktif, dan streak.
-- Target mingguan bisa diatur sesuai jadwalmu (1 sampai 14 sesi).
-- Rekomendasi split: PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro Split, Arnold Split, dan Peregangan.
-- Tiga latihan terakhir.
+1. **Ketuk tombol +.** Halaman Mulai Latihan terbuka.
+2. **Mulai latihan kosong.** Gerakan ditambahkan sendiri sambil latihan.
+3. **Atau ketuk tombol putar.** Gerakan dan set dari rutinitas itu langsung terisi.
 
-## 4. Daftar gerakan
+## 4. Catat tiap set
 
-<img src="layar/latihan.jpg" width="260" alt="Daftar gerakan">
+Isi, lalu centang.
 
-Menu Latihan berisi 684 gerakan. Cari lewat nama, otot, atau alat, atau saring dengan tombol otot (termasuk Peregangan). Tombol Tambah dipakai untuk membuat gerakan sendiri.
+<img src="panel/cara-set.jpg" width="280" alt="Catat tiap set">
 
-## 5. Animasi gerakan
+1. **Nomor set.** Ketuk untuk memilih tipe: Normal, Pemanasan, Drop set, atau Gagal.
+2. **Sebelumnya.** Hasil sesi lalu. Ketuk untuk menyalinnya.
+3. **Beban (kg).** Ketuk kotaknya lalu ketik angkanya.
+4. **Repetisi.** Untuk gerakan tahan, kolom ini berisi detik.
+5. **Centang.** Set tersimpan. Timer istirahat muncul di bawah: −15, +15, atau Lewati.
+6. **Tambah set.** Menambah satu baris set baru.
 
-<img src="layar/animasi.jpg" width="260" alt="Animasi gerakan">
+> Hanya set yang dicentang yang masuk riwayat.
 
-Ketuk satu gerakan untuk melihat animasi 3D, otot yang bekerja, dan kesalahan umum. Geser untuk memutar.
+## 5. Kurangi atau hapus set
 
-Animasi butuh internet saat pertama kali dibuka, sesudah itu tersimpan di HP.
+Misalnya rencana 4 set, hari ini cukup 3.
 
-## 6. Rutinitas
+<img src="panel/cara-hapus.jpg" width="280" alt="Kurangi atau hapus set">
 
-<img src="layar/rutinitas.jpg" width="260" alt="Rutinitas">
+1. **Ketuk nomor set.** Pilih nomor set yang mau dibuang, di kolom paling kiri.
+2. **Pilih "Hapus set…".** Ada di urutan paling bawah pada daftar.
+3. **Ketuk Hapus.** Set hilang dan nomor set lain menyesuaikan.
 
-- Buat Baru: susun nama, gerakan, set, repetisi, dan waktu istirahat.
-- Ambil dari rekomendasi: pilih split, lihat isinya, lalu Mulai Latihan, Ubah, atau Salin.
-- Rutinitas milikmu bisa diubah, diduplikat, atau dihapus.
+> Set yang tidak dicentang juga tidak disimpan, jadi boleh dibiarkan saja. Untuk mengurangi set di rutinitas secara tetap, lihat "Atur set dan repetisi".
 
-## 7. Mencatat latihan
+## 6. Ganti, urutkan, hapus gerakan
 
-<img src="layar/sesi.jpg" width="260" alt="Mencatat latihan">
+Alat dipakai orang? Ganti saja.
 
-1. Tekan tombol + di bawah, pilih Mulai latihan kosong atau salah satu rutinitas.
-2. Isi beban dan repetisi (atau detik) tiap set. Ketuk angka sebelumnya untuk menyalinnya.
-3. Centang set yang sudah selesai. Timer istirahat jalan sendiri.
-4. Pakai Tambah set atau Tambah latihan bila perlu.
-5. Ketuk Selesai Latihan. Hanya set yang dicentang yang disimpan.
+<img src="panel/cara-gerakan.jpg" width="280" alt="Ganti, urutkan, hapus gerakan">
 
-Tipe set: Normal, Pemanasan, Drop set, atau Gagal. Rekor baru diberi tahu otomatis.
+1. **Ganti.** Ketuk ⇄, lalu ketuk gerakan pengganti. Daftarnya disaring ke otot yang sama.
+2. **Naik atau turun.** Tombol panah mengubah urutan gerakan.
+3. **Hapus gerakan.** Tombol tempat sampah, lalu konfirmasi.
+4. **Lihat instruksi.** Animasi 3D dan cara melakukan gerakan.
+5. **Atur waktu istirahat.** Ketuk tulisannya, lalu pakai − dan +.
 
-## 8. Riwayat
+> Gerakan yang sudah punya set tercentang akan minta konfirmasi sebelum diganti, karena set itu dihapus.
 
-<img src="layar/riwayat.jpg" width="260" alt="Riwayat">
+## 7. Selesaikan latihan
 
-Lihat latihan lewat Kalender atau Daftar. Dari detail latihan kamu bisa mengubah, menghapus, atau membagikan sesi.
+Simpan, beri nama, atau buang.
 
-## 9. Progres
+<img src="panel/cara-selesai.jpg" width="520" alt="Selesaikan latihan">
 
-<img src="layar/progres.jpg" width="260" alt="Progres">
+1. **Tambah latihan.** Menambah gerakan ke sesi ini.
+2. **Selesai Latihan.** Ketuk, lalu konfirmasi. Sesi tersimpan di Riwayat.
+3. **Nama sesi.** Buka lewat tombol tiga titik di kanan atas.
+4. **Buang sesi.** Membatalkan latihan tanpa menyimpan.
 
-Grafik estimasi 1RM, beban maksimal, dan volume per gerakan, lengkap dengan rekor pribadi. Pilih rentang 1 bulan, 3 bulan, atau 1 tahun.
+## 8. Pakai program rekomendasi
 
-## 10. Statistik dan distribusi otot
+PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro, Arnold.
 
-<img src="layar/tubuh.jpg" width="260" alt="Statistik dan distribusi otot">
+<img src="panel/cara-rekomendasi.jpg" width="280" alt="Pakai program rekomendasi">
 
-Profil, lalu Statistik. Ada peta otot 7 hari, set per otot, distribusi (grafik dan tubuh 3D), gerakan utama, dan laporan bulanan. Warna pada model menunjukkan otot yang dilatih.
+1. **Ganti gerakan.** Ketuk ⇄ kalau ada gerakan yang tidak cocok.
+2. **Mulai Latihan.** Langsung berlatih dengan daftar ini.
+3. **Ubah.** Atur set dan repetisi sebelum disimpan.
+4. **Salin.** Simpan ke rutinitasmu.
 
-## 11. Ukuran badan
+> Buka dari Beranda atau Latihan, Rutinitas. Perubahan di rekomendasi baru tersimpan setelah disalin.
 
-<img src="layar/ukuran.jpg" width="260" alt="Ukuran badan">
+## 9. Atur set dan repetisi
 
-Profil, lalu Ukuran. Ketuk + untuk mencatat berat dan lingkar tubuh. Semua angka terakhir langsung tampil; ketuk satu baris untuk melihat grafiknya.
+Di layar buat atau ubah rutinitas.
 
-## 12. Kartu bagikan
+<img src="panel/cara-editor.jpg" width="280" alt="Atur set dan repetisi">
 
-<img src="layar/bagikan.jpg" width="260" alt="Kartu bagikan">
+1. **Kurangi set.** Ketuk − sekali untuk turun satu set.
+2. **Tambah set.** Ketuk + untuk naik satu set.
+3. **Repetisi minimum.** Bisa diketik langsung.
+4. **Repetisi maksimum.** Sama dengan minimum berarti tanpa rentang.
+5. **Istirahat.** Dalam detik.
+6. **Ganti gerakan.** Pilih gerakan lain di posisi yang sama.
+7. **Keluarkan.** Menghapus gerakan dari rutinitas.
 
-Sesudah latihan, ketuk Bagikan. Geser untuk memilih kartu, atur rasio 9:16 atau 1:1 dan gaya Gelap, Terang, atau Bening, lalu Bagikan, Unduh, atau Salin Teks.
+> Ketuk Simpan rutinitas di bagian bawah, kalau tidak perubahan hilang.
 
-## 13. Tampilan dan animasi offline
+## 10. Riwayat dan progres
 
-<img src="layar/tampilan.jpg" width="260" alt="Tampilan dan animasi offline">
+Lihat apa yang sudah dikerjakan.
 
-Profil, lalu Tampilan:
+<img src="panel/cara-riwayat.jpg" width="520" alt="Riwayat dan progres">
 
-- Mode gelap atau terang.
-- Model tubuh pria atau wanita.
-- Unduh semua: simpan seluruh animasi (sekitar 180 MB per model, sebaiknya pakai Wi-Fi).
-- Ikon aplikasi: barbel atau panah. Di Android berganti setelah aplikasi ditutup atau diminimalkan.
-- Warna aksen, ikon, dan latar.
+1. **Kalender.** Tanggal latihan ditandai.
+2. **Daftar.** Semua sesi berurutan. Ketuk satu untuk mengubah atau menghapus.
+3. **Pilih gerakan.** Grafik 1RM, beban maksimal, dan volume.
+
+## 11. Statistik dan ukuran badan
+
+Keduanya ada di Profil.
+
+<img src="panel/cara-statistik.jpg" width="520" alt="Statistik dan ukuran badan">
+
+1. **Distribusi tubuh.** Model 3D menunjukkan otot yang dilatih.
+2. **Catat ukuran.** Ketuk +, isi berat dan lingkar tubuh, lalu Simpan.
+
+## 12. Bagikan hasil latihan
+
+Buka dari layar selesai atau detail riwayat.
+
+<img src="panel/cara-bagikan.jpg" width="280" alt="Bagikan hasil latihan">
+
+1. **Ganti kartu.** Panah atau geser untuk melihat desain lain.
+2. **Rasio.** 9:16 untuk story, 1:1 untuk feed.
+3. **Gaya.** Gelap, Terang, atau Bening.
+4. **Bagikan.** Di sebelahnya ada Unduh dan Salin Teks.
+
+## 13. Ubah tampilan
+
+Profil, lalu Tampilan.
+
+<img src="panel/cara-tampilan.jpg" width="280" alt="Ubah tampilan">
+
+1. **Mode.** Gelap atau terang.
+2. **Model tubuh.** Pria atau wanita.
+3. **Ikon aplikasi.** Barbel atau panah. Di Android berganti setelah aplikasi diminimalkan.
+4. **Unduh semua.** Animasi bisa dibuka tanpa internet. Sekitar 180 MB, pakai Wi-Fi.
+
+> Warna aksen, ikon, dan latar ada di bagian bawah halaman Tampilan.
 
 ## 14. Streak dan pengingat
 
-<img src="layar/pengingat.jpg" width="260" alt="Streak dan pengingat">
+Streak bertambah tiap hari kamu latihan.
 
-- Streak bertambah tiap hari kamu latihan.
-- Libur 1 sampai 2 hari dihitung rest, streak tidak putus.
-- Kalau jatah rest habis, pengingat muncul jam 22.00.
-- Matikan di Profil, Pengingat Streak, pilih Tidak.
-- Kalau dinyalakan, ketuk Aktifkan pada Izin Notifikasi.
+<img src="panel/cara-pengingat.jpg" width="280" alt="Streak dan pengingat">
 
-Di APK pengingat tetap muncul walau aplikasi ditutup. Di versi web hanya selama aplikasi terbuka.
+1. **Matikan pengingat.** Di Pengingat Streak, pilih Tidak.
+2. **Izin notifikasi.** Saat pengingat menyala, ketuk Aktifkan.
 
-## 15. Cadangan data
+> Libur 1 sampai 2 hari dihitung rest. Kalau jatah habis, pengingat muncul jam 22.00.
 
-<img src="layar/profil.jpg" width="260" alt="Cadangan data">
+## 15. Cadangkan data
 
-Semua data hanya tersimpan di HP. Menghapus aplikasi atau data browser juga menghapus riwayat, jadi cadangkan secara berkala.
+Data hanya ada di HP-mu.
 
-- Ekspor JSON: seluruh data.
-- Ekspor CSV: riwayat latihan saja.
-- Impor Data: memulihkan dari berkas. Data yang sama akan ditimpa.
+<img src="panel/cara-cadangan.jpg" width="280" alt="Cadangkan data">
+
+1. **Ekspor JSON.** Cadangan seluruh data. Simpan di Drive atau kirim ke dirimu sendiri.
+2. **Ekspor CSV.** Riwayat latihan saja, bisa dibuka di Excel.
+3. **Impor Data.** Memulihkan dari berkas cadangan. Data yang sama ditimpa.
+
+> Menghapus aplikasi juga menghapus riwayat. Cadangkan secara berkala.
 
 ## 16. Kalau ada masalah
 
-- Animasi tidak muncul: sambungkan internet lalu buka gerakannya lagi.
-- Notifikasi tidak muncul: izinkan notifikasi dan "Alarm & pengingat" di setelan HP.
-- APK tidak bisa dipasang: izinkan pemasangan dari sumber tidak dikenal.
-- Memperbarui: unduh APK terbaru lalu pasang di atas yang lama.
+Cek ini dulu.
+
+1. **Animasi tidak muncul.** Sambungkan internet lalu buka gerakannya lagi.
+2. **Notifikasi tidak muncul.** Izinkan notifikasi dan "Alarm & pengingat" di setelan HP.
+3. **APK tidak bisa dipasang.** Izinkan pemasangan dari sumber tidak dikenal.
+4. **Mau versi terbaru.** Unduh APK terbaru lalu pasang di atas yang lama.
+5. **Ikon di layar utama hilang setelah update.** Tambahkan lagi dari daftar aplikasi. Data tetap ada.

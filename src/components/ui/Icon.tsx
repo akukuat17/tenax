@@ -1,3 +1,4 @@
+import swap from '@material-symbols/svg-400/outlined/swap_horiz.svg?raw'
 import add from '@material-symbols/svg-400/outlined/add.svg?raw'
 import arrowBack from '@material-symbols/svg-400/outlined/arrow_back.svg?raw'
 import assignment from '@material-symbols/svg-400/outlined/assignment.svg?raw'
@@ -43,7 +44,7 @@ import timer from '@material-symbols/svg-400/outlined/timer.svg?raw'
 const ICONS = {
   share, addPhoto, person, camera, download, upload, table, bell, fire, clock, arrowForward, bolt, check, more, trophy, copy, edit, play, plus: add, chevron, back: arrowBack, list: assignment, listFill: assignmentFill, calendar, calendarFill,
   close, moon: dark, trash: del, barbell: fitness, barbellFill: fitnessFill, home, homeFill,
-  globe, down, up, sun: light, menu, search, chart, timer,
+  swap, globe, down, up, sun: light, menu, search, chart, timer,
 }
 
 export type IconName = keyof typeof ICONS
