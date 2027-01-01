@@ -70,6 +70,7 @@ export function RoutineListPage() {
             routine={selected}
             exercises={byId}
             onStart={() => start(selected)}
+            onOpen={() => setPreview(selected)}
             onDuplicate={() => duplicate(selected)}
             onDelete={() => setDeleting(selected)}
           />
@@ -117,11 +118,12 @@ interface FeaturedProps {
   routine: Routine
   exercises: Map<string, Exercise>
   onStart: () => void
+  onOpen: () => void
   onDuplicate: () => void
   onDelete: () => void
 }
 
-function Featured({ routine, exercises, onStart, onDuplicate, onDelete }: FeaturedProps) {
+function Featured({ routine, exercises, onStart, onOpen, onDuplicate, onDelete }: FeaturedProps) {
   const toast = useToast()
   const { swap, picker } = useSwap(routine, (next) => {
     routineRepository.save(next)
@@ -145,8 +147,10 @@ function Featured({ routine, exercises, onStart, onDuplicate, onDelete }: Featur
           const exercise = exercises.get(item.exerciseId)
           return (
             <li key={item.id} className="flex items-center justify-between gap-2">
-              <span className="min-w-0 font-bold">{index + 1}. {exercise?.name ?? tr('Latihan terhapus')}</span>
-              <span className="ml-auto shrink-0 text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              <button type="button" onClick={onOpen} className="flex min-h-9 min-w-0 flex-1 items-center justify-between gap-2 text-left">
+                <span className="min-w-0 font-bold">{index + 1}. {exercise?.name ?? tr('Latihan terhapus')}</span>
+                <span className="shrink-0 text-muted">{formatTarget(item, exercise?.measure === 'detik')}</span>
+              </button>
               <button type="button" aria-label={tr('Ganti {0}', exercise?.name ?? '')} onClick={() => swap(item.id)} className={`${iconButton} !size-9`}><Icon name="swap" className="size-4" /></button>
             </li>
           )

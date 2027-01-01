@@ -37,7 +37,7 @@ Dari nol atau dari rutinitas.
 
 1. **Ketuk tombol +.** Halaman Mulai Latihan terbuka.
 2. **Mulai latihan kosong.** Gerakan ditambahkan sendiri sambil latihan.
-3. **Atau ketuk tombol putar.** Gerakan dan set dari rutinitas itu langsung terisi.
+3. **Atau pilih rutinitas.** Isinya terbuka dulu. Ubah kalau perlu, lalu ketuk Mulai Latihan.
 
 ## 4. Catat tiap set
 
@@ -91,18 +91,18 @@ Simpan, beri nama, atau buang.
 3. **Nama sesi.** Buka lewat tombol tiga titik di kanan atas.
 4. **Buang sesi.** Membatalkan latihan tanpa menyimpan.
 
-## 8. Pakai program rekomendasi
+## 8. Buka dan ubah program
 
 PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro, Arnold.
 
-<img src="panel/cara-rekomendasi.jpg" width="280" alt="Pakai program rekomendasi">
+<img src="panel/cara-rekomendasi.jpg" width="280" alt="Buka dan ubah program">
 
-1. **Ganti gerakan.** Ketuk ⇄ kalau ada gerakan yang tidak cocok.
+1. **Ubah isinya.** Ketuk ⇄ untuk ganti, tempat sampah untuk membuang, − dan + untuk set dan repetisi.
 2. **Mulai Latihan.** Langsung berlatih dengan daftar ini.
-3. **Ubah.** Atur set dan repetisi sebelum disimpan.
+3. **Ubah.** Layar lengkap: nama, waktu istirahat, dan urutan.
 4. **Salin.** Simpan ke rutinitasmu.
 
-> Buka dari Beranda atau Latihan, Rutinitas. Perubahan di rekomendasi baru tersimpan setelah disalin.
+> Berlaku untuk rutinitasmu dan rekomendasi. Rutinitasmu langsung tersimpan; rekomendasi baru tersimpan setelah disalin.
 
 ## 9. Atur set dan repetisi
 

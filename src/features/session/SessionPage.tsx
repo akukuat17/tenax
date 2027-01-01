@@ -18,6 +18,7 @@ import { useNow } from '../../hooks/useNow'
 import { useRoutines } from '../../hooks/useRoutines'
 import { useSession } from '../../hooks/useSession'
 import { useStartSession } from '../../hooks/useStartSession'
+import { RoutinePreview } from '../routines/RoutinePreview'
 import { useWakeLock } from '../../hooks/useWakeLock'
 import { useWorkouts } from '../../hooks/useWorkouts'
 import { primeAudio } from '../../lib/alert'
@@ -28,7 +29,7 @@ import { completedSetCount, workoutVolume } from '../../lib/stats'
 import { formatClock } from '../../lib/time'
 import { formatWeight } from '../../lib/units'
 import { workoutRepository } from '../../storage/repositories/workoutRepository'
-import { CATEGORIES, type ActiveSession, type WorkoutExercise, type WorkoutSet } from '../../types'
+import { CATEGORIES, type ActiveSession, type Routine, type WorkoutExercise, type WorkoutSet } from '../../types'
 import { ExercisePicker } from '../exercises/ExercisePicker'
 import { SET_GRID, SetRow } from './SetRow'
 
@@ -40,6 +41,7 @@ export function SessionPage() {
 function Start() {
   const routines = useRoutines()
   const start = useStartSession()
+  const [preview, setPreview] = useState<Routine | null>(null)
   return (
     <>
       <PageHeader title={tr('Mulai Latihan')} />
@@ -56,18 +58,19 @@ function Start() {
       ) : (
         <ul className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
           {routines.map((routine) => (
-            <li key={routine.id} className="flex items-center gap-3 border-b border-line py-3">
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-extrabold">{routine.name}</span>
-                <span className="text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</span>
-              </span>
-              <button type="button" aria-label={tr('Mulai {0}', routine.name)} onClick={() => start(routine)} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                <Icon name="play" className="size-5" />
+            <li key={routine.id} className="border-b border-line">
+              <button type="button" aria-label={tr('Lihat {0}', routine.name)} onClick={() => setPreview(routine)} className="flex w-full items-center gap-3 py-3 text-left">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-extrabold">{routine.name}</span>
+                  <span className="text-xs text-muted">{routine.exercises.length}{' '}{tr('gerakan •')}{' '}{restSummary(routine)}</span>
+                </span>
+                <Icon name="chevron" className="size-5 text-muted" />
               </button>
             </li>
           ))}
         </ul>
       )}
+      {preview && <RoutinePreview routine={preview} onClose={() => setPreview(null)} />}
     </>
   )
 }

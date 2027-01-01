@@ -22,7 +22,7 @@ const PAGES = [
     ['Beranda', 'Ringkasan minggu ini, streak, dan rekomendasi program.'], ['Latihan', 'Daftar 684 gerakan dan rutinitasmu.'], ['Tombol +', 'Mulai latihan, atau kembali ke latihan yang sedang jalan.'], ['Riwayat', 'Latihan yang sudah selesai dan grafik progres.'], ['Profil', 'Statistik, ukuran badan, tampilan, dan cadangan data.'],
   ], tip: 'Baru mencoba? Ketuk Muat data contoh di Beranda. Data contoh bisa dihapus lagi.' },
   { title: 'Mulai latihan', sub: 'Dari nol atau dari rutinitas.', art: 'mulai', steps: [
-    ['Ketuk tombol +', 'Halaman Mulai Latihan terbuka.'], ['Mulai latihan kosong', 'Gerakan ditambahkan sendiri sambil latihan.'], ['Atau ketuk tombol putar', 'Gerakan dan set dari rutinitas itu langsung terisi.'],
+    ['Ketuk tombol +', 'Halaman Mulai Latihan terbuka.'], ['Mulai latihan kosong', 'Gerakan ditambahkan sendiri sambil latihan.'], ['Atau pilih rutinitas', 'Isinya terbuka dulu. Ubah kalau perlu, lalu ketuk Mulai Latihan.'],
   ] },
   { title: 'Catat tiap set', sub: 'Isi, lalu centang.', art: 'set', steps: [
     ['Nomor set', 'Ketuk untuk memilih tipe: Normal, Pemanasan, Drop set, atau Gagal.'], ['Sebelumnya', 'Hasil sesi lalu. Ketuk untuk menyalinnya.'], ['Beban (kg)', 'Ketuk kotaknya lalu ketik angkanya.'], ['Repetisi', 'Untuk gerakan tahan, kolom ini berisi detik.'], ['Centang', 'Set tersimpan. Timer istirahat muncul di bawah: −15, +15, atau Lewati.'], ['Tambah set', 'Menambah satu baris set baru.'],
@@ -36,9 +36,9 @@ const PAGES = [
   { title: 'Selesaikan latihan', sub: 'Simpan, beri nama, atau buang.', art: 'selesai', steps: [
     ['Tambah latihan', 'Menambah gerakan ke sesi ini.'], ['Selesai Latihan', 'Ketuk, lalu konfirmasi. Sesi tersimpan di Riwayat.'], ['Nama sesi', 'Buka lewat tombol tiga titik di kanan atas.'], ['Buang sesi', 'Membatalkan latihan tanpa menyimpan.'],
   ] },
-  { title: 'Pakai program rekomendasi', sub: 'PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro, Arnold.', art: 'rekomendasi', steps: [
-    ['Ganti gerakan', 'Ketuk ⇄ kalau ada gerakan yang tidak cocok.'], ['Mulai Latihan', 'Langsung berlatih dengan daftar ini.'], ['Ubah', 'Atur set dan repetisi sebelum disimpan.'], ['Salin', 'Simpan ke rutinitasmu.'],
-  ], tip: 'Buka dari Beranda atau Latihan, Rutinitas. Perubahan di rekomendasi baru tersimpan setelah disalin.' },
+  { title: 'Buka dan ubah program', sub: 'PPL x UL, Upper Lower, Anterior Posterior, FBEOD, Bro, Arnold.', art: 'rekomendasi', steps: [
+    ['Ubah isinya', 'Ketuk ⇄ untuk ganti, tempat sampah untuk membuang, − dan + untuk set dan repetisi.'], ['Mulai Latihan', 'Langsung berlatih dengan daftar ini.'], ['Ubah', 'Layar lengkap: nama, waktu istirahat, dan urutan.'], ['Salin', 'Simpan ke rutinitasmu.'],
+  ], tip: 'Berlaku untuk rutinitasmu dan rekomendasi. Rutinitasmu langsung tersimpan; rekomendasi baru tersimpan setelah disalin.' },
   { title: 'Atur set dan repetisi', sub: 'Di layar buat atau ubah rutinitas.', art: 'editor', steps: [
     ['Kurangi set', 'Ketuk − sekali untuk turun satu set.'], ['Tambah set', 'Ketuk + untuk naik satu set.'], ['Repetisi minimum', 'Bisa diketik langsung.'], ['Repetisi maksimum', 'Sama dengan minimum berarti tanpa rentang.'], ['Istirahat', 'Dalam detik.'], ['Ganti gerakan', 'Pilih gerakan lain di posisi yang sama.'], ['Keluarkan', 'Menghapus gerakan dari rutinitas.'],
   ], tip: 'Ketuk Simpan rutinitas di bagian bawah, kalau tidak perubahan hilang.' },
