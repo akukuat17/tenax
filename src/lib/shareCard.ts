@@ -1,3 +1,4 @@
+import { CENTERED, placePhoto, type PhotoFit } from './photoFit'
 import { DEFAULT_ACCENT, readable, textOn } from './theme'
 import { tr } from './i18n'
 import { drawBody } from './bodyMap'
@@ -32,10 +33,16 @@ export interface CardData {
   groups: { label: string; value: number }[]
 }
 
+/** Letak hasil latihan: geseran (bagian dari lebar/tinggi) dan skala. */
+export interface CardPlace { x: number; y: number; scale: number }
+export const PLACE_CENTER: CardPlace = { x: 0, y: 0, scale: 1 }
+
 export interface CardOptions {
+  place?: CardPlace
   ratio: Ratio
   style: CardStyle
   photo?: ImageBitmap | null
+  photoFit?: PhotoFit
   accent?: string
   kind?: CardKind
 }
@@ -49,7 +56,7 @@ const palettes = (accent: string) => ({
   bening: { bg: null, ink: '#ffffff', muted: '#e2e8f0', line: 'rgba(255,255,255,0.45)', accent, scrim: null },
 })
 
-export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, style, photo, accent = DEFAULT_ACCENT, kind = 'ringkasan' }: CardOptions) {
+export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, style, photo, photoFit = CENTERED, place = PLACE_CENTER, accent = DEFAULT_ACCENT, kind = 'ringkasan' }: CardOptions) {
   const [width, height] = RATIOS[ratio]
   canvas.width = width
   canvas.height = height
@@ -64,12 +71,25 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, sty
     ctx.fillRect(0, 0, width, height)
   }
   if (photo) {
-    const scale = Math.max(width / photo.width, height / photo.height)
-    ctx.drawImage(photo, (width - photo.width * scale) / 2, (height - photo.height * scale) / 2, photo.width * scale, photo.height * scale)
-    if (color.scrim) {
-      ctx.fillStyle = color.scrim
-      ctx.fillRect(0, 0, width, height)
-    }
+    const p = placePhoto(photo.width, photo.height, width, height, photoFit)
+    ctx.drawImage(photo, p.left, p.top, p.width, p.height)
+  }
+  const moved = place.x !== 0 || place.y !== 0 || place.scale !== 1
+  if (photo && color.scrim && !moved) {
+    ctx.fillStyle = color.scrim
+    ctx.fillRect(0, 0, width, height)
+  }
+  // Latar tetap; hanya hasil latihan yang digeser dan diskalakan.
+  ctx.save()
+  ctx.translate(width * (0.5 + place.x), height * (0.5 + place.y))
+  ctx.scale(place.scale, place.scale)
+  ctx.translate(-width / 2, -height / 2)
+  if (photo && color.scrim && moved) {
+    // Setelah dipindah, peredup menjadi panel yang ikut bersama tulisannya.
+    ctx.fillStyle = color.scrim
+    ctx.beginPath()
+    ctx.roundRect(0, 0, width, height, 64)
+    ctx.fill()
   }
   if (style === 'bening') {
     ctx.shadowColor = 'rgba(0,0,0,0.65)'
@@ -194,7 +214,7 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, sty
 
   if (typeof kind === 'number') {
     const record = data.personalBests[kind]
-    if (!record) return
+    if (!record) return ctx.restore()
     ctx.letterSpacing = '4px'
     font(40, 800)
     text(tr('REKOR PRIBADI BARU'), width / 2, center - 250, color.accent, 'center')
@@ -207,7 +227,7 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, sty
     text(record.kind, width / 2, center + 250, color.muted, 'center')
     font(52, 800)
     text(record.gain, width / 2, center + 340, color.accent, 'center')
-    return
+    return ctx.restore()
   }
 
   if (kind === 'ringkasan') {
@@ -310,4 +330,5 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, { ratio, sty
       text(label, width / 2, y + 60, color.muted, 'center')
     })
   }
+  ctx.restore()
 }

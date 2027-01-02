@@ -1,4 +1,7 @@
-import { isNative, shareFile } from '../../lib/native'
+import { isNative, saveToGallery, shareFile } from '../../lib/native'
+import { PhotoAdjust } from '../../components/ui/PhotoAdjust'
+import { CENTERED } from '../../lib/photoFit'
+import { ResultEditor } from './ResultEditor'
 import { tintSvg } from '../../lib/theme'
 import { LOCALE, tr } from '../../lib/i18n'
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
@@ -15,7 +18,7 @@ import { useProfile } from '../../hooks/useProfile'
 import { useWorkouts } from '../../hooks/useWorkouts'
 import { compareVolume } from '../../lib/comparison'
 import { KIND_LABELS, recordsIn } from '../../lib/records'
-import { drawCard, FONT, TEMPLATES_CARD, type CardData, type CardKind, type CardStyle, type Ratio } from '../../lib/shareCard'
+import { drawCard, FONT, PLACE_CENTER, TEMPLATES_CARD, type CardData, type CardKind, type CardStyle, type Ratio } from '../../lib/shareCard'
 import { GROUPS, groupSets, setsByMuscle } from '../../lib/muscles'
 import { completedSetCount, workoutVolume } from '../../lib/stats'
 import { formatShortDuration, minutesOf } from '../../lib/time'
@@ -54,6 +57,11 @@ function Share({ workout }: { workout: Workout }) {
   const [slide, setSlide] = useState(0)
   const swipe = useRef<number | null>(null)
   const [photo, setPhoto] = useState<ImageBitmap | null>(null)
+  const [source, setSource] = useState<Blob | null>(null)
+  const [place, setPlace] = useState(PLACE_CENTER)
+  const [editing, setEditing] = useState(false)
+  const [fit, setFit] = useState(CENTERED)
+  const [adjusting, setAdjusting] = useState(false)
   const [avatar, setAvatar] = useState<HTMLImageElement | null>(null)
 
   const comparison = useMemo(() => compareVolume(workoutVolume(workout)), [workout])
@@ -142,7 +150,7 @@ function Share({ workout }: { workout: Workout }) {
       .then(() => {
         const element = canvas.current
         if (cancelled || !element) return
-        drawCard(element, data, { ratio, style, photo, accent, kind })
+        drawCard(element, data, { ratio, style, photo, photoFit: fit, place, accent, kind })
         // Berkas disiapkan lebih dulu: berbagi harus langsung dipanggil saat tombol ditekan.
         element.toBlob((blob) => {
           if (!cancelled && blob) file.current = new File([blob], `tenax-${workout.startedAt.slice(0, 10)}.png`, { type: 'image/png' })
@@ -151,7 +159,9 @@ function Share({ workout }: { workout: Workout }) {
     return () => {
       cancelled = true
     }
-  }, [data, ratio, style, photo, accent, kind, workout.startedAt])
+  }, [data, ratio, style, photo, fit, place, accent, kind, workout.startedAt])
+
+  const options = useMemo(() => ({ ratio, style, photo, photoFit: fit, place, accent, kind }), [ratio, style, photo, fit, place, accent, kind])
 
   const pickPhoto = async (event: ChangeEvent<HTMLInputElement>) => {
     const picked = event.target.files?.[0]
@@ -159,13 +169,25 @@ function Share({ workout }: { workout: Workout }) {
     if (!picked) return
     try {
       setPhoto(await createImageBitmap(picked))
+      setSource(picked)
+      setFit(CENTERED)
+      setAdjusting(true)
     } catch {
       toast(tr('Foto tidak bisa dibaca. Coba berkas JPG atau PNG.'))
     }
   }
 
-  const save = (image: File) => {
-    if (isNative) return void shareFile(image.name, image).catch(() => toast(tr('Berkas tidak bisa dibagikan. Coba lagi.')))
+  const send = (image: File) => shareFile(image.name, image).catch(() => toast(tr('Berkas tidak bisa dibagikan. Coba lagi.')))
+
+  const save = async (image: File) => {
+    if (isNative) {
+      try {
+        if (await saveToGallery(image.name.replace('.png', `-${Date.now()}.png`), image)) return toast(tr('Disimpan ke Galeri, folder Tenax'))
+        return void send(image)
+      } catch {
+        return toast(tr('Gambar tidak bisa disimpan. Coba lagi.'))
+      }
+    }
     const url = URL.createObjectURL(image)
     const link = document.createElement('a')
     link.href = url
@@ -178,7 +200,8 @@ function Share({ workout }: { workout: Workout }) {
   const share = async () => {
     const image = file.current
     if (!image) return toast(tr('Gambar masih disiapkan, coba lagi sebentar.'))
-    if (isNative || !navigator.canShare?.({ files: [image] })) return save(image)
+    if (isNative) return void send(image)
+    if (!navigator.canShare?.({ files: [image] })) return save(image)
     try {
       await navigator.share({ files: [image] })
     } catch (error) {
@@ -224,6 +247,7 @@ function Share({ workout }: { workout: Workout }) {
             const moved = swipe.current === null ? 0 : e.clientX - swipe.current
             swipe.current = null
             if (Math.abs(moved) > 40) go(moved < 0 ? 1 : -1)
+            else if (e.type === 'pointerup' && Math.abs(moved) < 8) setEditing(true)
           }}
         >
           <canvas
@@ -237,6 +261,21 @@ function Share({ workout }: { workout: Workout }) {
             }
           />
         </div>
+
+        <Button variant="secondary" className="w-full text-sm" onClick={() => setEditing(true)}>
+          <Icon name="edit" className="size-5" />{' '}{tr('Atur posisi & ukuran hasil')}
+        </Button>
+        {editing && (
+          <ResultEditor
+            data={data}
+            options={options}
+            onClose={() => setEditing(false)}
+            onDone={(next) => {
+              setPlace(next)
+              setEditing(false)
+            }}
+          />
+        )}
 
         <div className="flex items-center justify-between gap-2">
           <button type="button" className={arrow} aria-label={tr('Kartu sebelumnya')} onClick={() => go(-1)}><Icon name="chevron" className="size-5 rotate-180" /></button>
@@ -258,16 +297,43 @@ function Share({ workout }: { workout: Workout }) {
           />
         </div>
 
-        <div className={`grid gap-2 ${isNative ? 'grid-cols-3' : 'grid-cols-4'}`}>
+        {style === 'bening' && !photo && (
+          <p className="rounded-2xl bg-raised p-3 text-xs text-muted">{tr('WhatsApp dan sebagian aplikasi mengisi bagian tembus pandang dengan warna putih. Pakai Unduh supaya tetap tembus pandang, atau pasang Foto Latar dulu.')}</p>
+        )}
+
+        <div className="grid grid-cols-4 gap-2">
           <button type="button" className={`${action} !border-accent !bg-accent text-on-accent`} onClick={share}><Icon name="share" className="size-5" />{tr('Bagikan')}</button>
-          {!isNative && <button type="button" className={action} onClick={download}><Icon name="download" className="size-5" />{tr('Unduh')}</button>}
+          <button type="button" className={action} onClick={download}><Icon name="download" className="size-5" />{tr('Unduh')}</button>
           <button type="button" className={action} onClick={copyText}><Icon name="copy" className="size-5" />{tr('Salin Teks')}</button>
           <label className={`${action} cursor-pointer focus-within:ring-2 focus-within:ring-accent`}>
             <Icon name="addPhoto" className="size-5" />{tr('Foto Latar')}
             <input type="file" accept="image/*" aria-label={tr('Pilih foto latar')} className="sr-only" onChange={pickPhoto} />
           </label>
         </div>
-        {photo && <Button variant="secondary" className="w-full text-sm" onClick={() => setPhoto(null)}>{tr('Lepas foto latar')}</Button>}
+        {photo && (
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" className="text-sm" onClick={() => setAdjusting(true)}>{tr('Atur foto latar')}</Button>
+            <Button variant="secondary" className="text-sm" onClick={() => setPhoto(null)}>{tr('Lepas foto latar')}</Button>
+          </div>
+        )}
+        {photo && source && adjusting && (
+          <PhotoAdjust
+            file={source}
+            aspect={ratio === '9:16' ? 9 / 16 : 1}
+            initial={fit}
+            allowSmaller
+            onClose={() => setAdjusting(false)}
+            onDone={(next, file) => {
+              setAdjusting(false)
+              if (file === source) return setFit(next)
+              void createImageBitmap(file).then((turned) => {
+                setPhoto(turned)
+                setSource(file)
+                setFit(next)
+              })
+            }}
+          />
+        )}
         <p className="text-center text-xs text-muted">{tr('Foto diproses di perangkat ini, tidak diunggah.')}</p>
       </div>
     </>

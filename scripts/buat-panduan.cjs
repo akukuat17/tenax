@@ -49,8 +49,8 @@ const PAGES = [
     ['Distribusi tubuh', 'Model 3D menunjukkan otot yang dilatih.'], ['Catat ukuran', 'Ketuk +, isi berat dan lingkar tubuh, lalu Simpan.'],
   ] },
   { title: 'Bagikan hasil latihan', sub: 'Buka dari layar selesai atau detail riwayat.', art: 'bagikan', steps: [
-    ['Ganti kartu', 'Panah atau geser untuk melihat desain lain.'], ['Rasio', '9:16 untuk story, 1:1 untuk feed.'], ['Gaya', 'Gelap, Terang, atau Bening.'], ['Bagikan', 'Di sebelahnya ada Unduh dan Salin Teks.'],
-  ] },
+    ['Ganti kartu', 'Panah atau geser untuk melihat desain lain.'], ['Rasio', '9:16 untuk story, 1:1 untuk feed.'], ['Gaya', 'Gelap, Terang, atau Bening.'], ['Bagikan', 'Di sebelahnya ada Unduh, Salin Teks, dan Foto Latar.'],
+  ], tip: 'Ketuk gambarnya untuk menggeser dan mengubah ukuran hasil. Unduh menyimpan kartu yang sedang tampil. Gaya Bening lebih baik diunduh, karena WhatsApp mengisi bagian tembus pandang jadi putih.' },
   { title: 'Ubah tampilan', sub: 'Profil, lalu Tampilan.', art: 'tampilan', steps: [
     ['Mode', 'Gelap atau terang.'], ['Model tubuh', 'Pria atau wanita.'], ['Ikon aplikasi', 'Barbel atau panah. Di Android berganti setelah aplikasi diminimalkan.'], ['Unduh semua', 'Animasi bisa dibuka tanpa internet. Sekitar 180 MB, pakai Wi-Fi.'],
   ], tip: 'Warna aksen, ikon, dan latar ada di bagian bawah halaman Tampilan.' },

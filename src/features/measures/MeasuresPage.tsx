@@ -10,7 +10,9 @@ import { useToast } from '../../context/ToastContext'
 import { dayKey } from '../../lib/dates'
 import { LOCALE, tr } from '../../lib/i18n'
 import { FIELDS, isWeight, MAX_VALUE, series, type Field, type Measurement } from '../../lib/measurements'
-import { fitPhoto } from '../../lib/photo'
+import { progressPhoto } from '../../lib/photo'
+import type { PhotoFit } from '../../lib/photoFit'
+import { PhotoAdjust } from '../../components/ui/PhotoAdjust'
 import { formatNumber, fromKg, toKg } from '../../lib/units'
 import { measurementRepository } from '../../storage/repositories/measurementRepository'
 import { PERIODS, periodOf, SubPage } from '../stats/common'
@@ -160,15 +162,34 @@ function LogModal({ date: initial, items, unitOf, show, onClose }: LogProps) {
     }
   }
 
+  const [picked, setPicked] = useState<{ file: File; aspect: number } | null>(null)
+  const failed = () => toast(tr('Foto tidak bisa dibaca. Coba berkas JPG atau PNG.'))
+
   const pick = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
     try {
-      setPhoto(await fitPhoto(file))
+      const image = await createImageBitmap(file)
+      setPicked({ file, aspect: image.width / image.height })
+      image.close()
     } catch {
-      toast(tr('Foto tidak bisa dibaca. Coba berkas JPG atau PNG.'))
+      failed()
     }
+  }
+
+  const usePhoto = async (fit: PhotoFit, file: Blob) => {
+    if (!picked) return
+    // Bila diputar, bingkainya ikut berputar.
+    try {
+      const image = await createImageBitmap(file)
+      const aspect = image.width / image.height
+      image.close()
+      setPhoto(await progressPhoto(file, aspect, fit))
+    } catch {
+      failed()
+    }
+    setPicked(null)
   }
 
   const submit = (event: FormEvent) => {
@@ -202,6 +223,7 @@ function LogModal({ date: initial, items, unitOf, show, onClose }: LogProps) {
           <Icon name="addPhoto" className="size-5" /> {photo ? tr('Ganti foto') : tr('Tambah foto progres')}
           <input type="file" accept="image/*" className="sr-only" onChange={pick} />
         </label>
+        {picked && <PhotoAdjust file={picked.file} aspect={picked.aspect} followPhoto onClose={() => setPicked(null)} onDone={usePhoto} />}
         {photo && (
           <div>
             <img src={photo} alt={tr('Foto progres {0}', dateText(date))} className="max-h-60 w-full rounded-2xl object-contain" />

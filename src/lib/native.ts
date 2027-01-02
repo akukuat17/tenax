@@ -1,5 +1,5 @@
 import { App } from '@capacitor/app'
-import { Capacitor } from '@capacitor/core'
+import { Capacitor, registerPlugin } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 
@@ -22,6 +22,19 @@ export async function shareFile(name: string, blob: Blob) {
     return true
   } catch (error) {
     if (/cancel/i.test((error as Error).message)) return false
+    throw error
+  }
+}
+
+const Galeri = registerPlugin<{ save(options: { name: string; data: string }): Promise<void> }>('Galeri')
+
+/** Simpan PNG ke Galeri HP. `false` berarti HP-nya terlalu lama dan perlu lewat menu bagikan. */
+export async function saveToGallery(name: string, blob: Blob) {
+  try {
+    await Galeri.save({ name, data: await base64(blob) })
+    return true
+  } catch (error) {
+    if ((error as Error).message === 'TIDAK_DIDUKUNG') return false
     throw error
   }
 }

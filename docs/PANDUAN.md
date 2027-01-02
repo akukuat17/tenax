@@ -148,7 +148,9 @@ Buka dari layar selesai atau detail riwayat.
 1. **Ganti kartu.** Panah atau geser untuk melihat desain lain.
 2. **Rasio.** 9:16 untuk story, 1:1 untuk feed.
 3. **Gaya.** Gelap, Terang, atau Bening.
-4. **Bagikan.** Di sebelahnya ada Unduh dan Salin Teks.
+4. **Bagikan.** Di sebelahnya ada Unduh, Salin Teks, dan Foto Latar.
+
+> Ketuk gambarnya untuk menggeser dan mengubah ukuran hasil. Unduh menyimpan kartu yang sedang tampil. Gaya Bening lebih baik diunduh, karena WhatsApp mengisi bagian tembus pandang jadi putih.
 
 ## 13. Ubah tampilan
 

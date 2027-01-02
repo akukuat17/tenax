@@ -14,6 +14,8 @@ import { useProfile } from '../../hooks/useProfile'
 import { useWorkouts } from '../../hooks/useWorkouts'
 import { unlocks } from '../../lib/comparison'
 import { squarePhoto } from '../../lib/photo'
+import type { PhotoFit } from '../../lib/photoFit'
+import { PhotoAdjust } from '../../components/ui/PhotoAdjust'
 import { workoutVolume } from '../../lib/stats'
 import { formatNumber, fromKg } from '../../lib/units'
 import { profileRepository } from '../../storage/repositories/profileRepository'
@@ -37,15 +39,28 @@ export function ProfileCard() {
     }
   }
 
+  const [picked, setPicked] = useState<File | null>(null)
+  const failed = () => toast(tr('Foto tidak bisa dibaca. Coba berkas JPG atau PNG.'))
+
   const pickPhoto = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
     try {
-      save({ ...profile, photo: await squarePhoto(file) })
+      ;(await createImageBitmap(file)).close()
+      setPicked(file)
     } catch {
-      toast(tr('Foto tidak bisa dibaca. Coba berkas JPG atau PNG.'))
+      failed()
     }
+  }
+
+  const usePhoto = async (fit: PhotoFit, file: Blob) => {
+    try {
+      save({ ...profile, photo: await squarePhoto(file, fit) })
+    } catch {
+      failed()
+    }
+    setPicked(null)
   }
 
   const submit = (event: FormEvent) => {
@@ -100,6 +115,7 @@ export function ProfileCard() {
           </form>
         </Modal>
       )}
+      {picked && <PhotoAdjust file={picked} aspect={1} round onClose={() => setPicked(null)} onDone={usePhoto} />}
       {removing && (
         <ConfirmDialog
           title={tr('Hapus foto?')}
